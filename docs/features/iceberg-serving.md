@@ -74,8 +74,9 @@ Range lookups require an ordered key type (integer, bigint, or string/uuid). Oth
 There is **no `CREATE INDEX` required** for the primary-key index:
 
 - It is **built lazily** on the first primary-key query against a table.
-- It is **invalidated by snapshot id** — when a write produces a new snapshot the index is
-  refreshed automatically (see *Maintenance* below). No cron job, no manual rebuild.
+- It **follows the table's snapshots** — when a write or a compaction produces a new snapshot
+  the index is updated automatically, incrementally where the change allows it (see
+  *Maintenance* below). No cron job, no manual rebuild.
 - It is **scoped by catalog index patterns** (see *Governance* below), so a catalog with
   thousands of tables never indexes anything unintentionally.
 
@@ -83,27 +84,108 @@ There is **no `CREATE INDEX` required** for the primary-key index:
 
 The index is persisted to a local RocksDB store under
 `<neorunbase.base.data.dir>/iceberg-pk-index`. On a coordinator restart the index is
-**restored from local disk** (when it still matches the current snapshot) instead of
-re-reading every data file from S3. Only `(file, row)` locations and a small file dictionary
+**restored from local disk** instead of re-reading every data file from S3. Every update of
+the index — a full build and an incremental one alike — is written there.
+
+The table may have moved on while the coordinator was down — another engine appended, compacted,
+or rewrote manifests. The persisted index is then for an older snapshot, and it is still used:
+
+| Persisted index vs. current snapshot | On the first lookup after the restart |
+| --- | --- |
+| Same snapshot | Restored as it is. No data file is read. |
+| Older snapshot, only appends / compactions since | Restored, then updated incrementally: only the files the table gained are read. |
+| Older snapshot with an overwrite or delete since, or no lineage | Rebuilt from every data file. | Only `(file, row)` locations and a small file dictionary
 are stored — never row data.
 
 Toggle with `neorunbase.iceberg.pk.index.persist` (default `true`).
 
-## Maintenance: eager + incremental
+## Maintenance: how the index follows the table
 
-The index always reflects the table's current snapshot. Two mechanisms keep that cheap:
+An index belongs to one snapshot. When the table moves to a new snapshot the index has to move
+with it, and how much work that is depends on what happened in between.
 
-**Eager invalidation.** After a write commits a new snapshot — a native→Iceberg sync, a
-`MERGE INTO`, a row-level [`DELETE` / `UPDATE` / `INSERT`](iceberg-dml.md), an append, or a
-CTAS — NeorunBase eagerly evicts the cached snapshot for that table across **every catalog**
-that exposes it, so the *next* read sees fresh data without waiting out the metadata cache TTL.
+### Noticing a new snapshot
 
-**Incremental update.** When the snapshot advances and every snapshot in between is a plain
-**append** (no deletes/overwrites/replaces), NeorunBase indexes **only the newly added data
-files** and merges them into the existing index — it does not re-read the whole table. If a
-delete or overwrite appears in the range, it safely falls back to a full rebuild.
+**Own writes are seen immediately.** After a write commits a new snapshot — a native→Iceberg
+sync, a `MERGE INTO`, a row-level [`DELETE` / `UPDATE` / `INSERT`](iceberg-dml.md), an append,
+or a CTAS — NeorunBase eagerly evicts the cached snapshot for that table across **every
+catalog** that exposes it, so the *next* read sees the new data.
 
-Between explicit writes the snapshot is immutable, so the index needs no work at all.
+**Commits by other engines are seen after the metadata TTL.** A snapshot committed by Spark,
+Trino, Ontul or any other engine is picked up by the asynchronous metadata refresh, at most
+`neorunbase.iceberg.read.cache.ttl.ms` (default 30 s) after it was committed. Until then
+NeorunBase keeps serving the snapshot it has, which is a consistent view of the table as it
+was.
+
+### What is read when the snapshot changes
+
+| What happened since the indexed snapshot | What NeorunBase does | Lookups meanwhile |
+| --- | --- | --- |
+| Only **appends** | Carries the index over and reads only the data files the table gained. | Wait for the update (the new rows must be visible). |
+| Only **replaces** — a compaction: same rows, other files | Carries the index over, drops the entries of the files the table lost, and reads only the files it gained. | **Keep being answered from the previous index** while the new one is built in the background. |
+| Appends **and** replaces | Same incremental update as above. | Wait for the update. |
+| An **overwrite** or **delete** (`UPDATE` / `DELETE` / `MERGE`, an upsert sync) | Rebuilds the index from every data file. | Wait for the rebuild. |
+| No lineage between the two snapshots (e.g. the indexed snapshot was expired, or the table was rolled back) | Rebuilds from every data file. | Wait for the rebuild. |
+
+Between snapshots the table is immutable, so the index needs no work at all.
+
+Three properties hold in every row of that table:
+
+- **One build per table at a time.** Lookups that arrive while an index is being built share
+  that build; they do not each start their own and read the same files again. The same is true
+  of a data file's rows: concurrent lookups landing in one uncached file read it once.
+- **Deletes are applied while building.** A row hidden by a position delete, a deletion vector
+  or an equality delete is never put in the index.
+- **A failed build never returns a wrong answer.** The query falls back to the scan path.
+
+### Compaction by another engine
+
+A compaction (Spark `rewrite_data_files`, Trino/Ontul `optimize`, …) commits a **replace**
+snapshot: not one row changes, but every row it touches now lives in a different file at a
+different position. An index of `(file, row ordinal)` locations therefore *must* be updated for
+those rows — there is no way around it — but it does not have to hurt:
+
+- **No lookup waits.** The previous index still points at the pre-compaction files, and those
+  stay on storage until the old snapshot is expired and its files are cleaned up. They hold the
+  same rows, so NeorunBase goes on answering from the previous index and swaps in the new one
+  when it is ready. Set `neorunbase.iceberg.index.rebuild.background=false` to make lookups wait
+  instead.
+- **Only the rewritten files are read.** A compaction that rewrites three partitions out of a
+  hundred costs three partitions' worth of reading. A compaction of the whole table reads the
+  whole table once — in the background.
+- **The update is persisted**, so a coordinator restart after a compaction restores the index
+  from local disk rather than rebuilding it — including when the compaction happened while the
+  coordinator was down (see [Persistence across restart](#persistence-across-restart)).
+
+If the pre-compaction files disappear before the new index is ready (an aggressive
+`expire_snapshots` + orphan cleanup right behind the compaction), a lookup that needs a row
+from a missing file falls back to the scan path on the new snapshot; the answer is still
+correct, only slower for that moment.
+
+The coordinator log shows each step:
+
+```
+Rebuilding PK index for sales.orders in the background for snapshot 7959037694735193341; lookups keep using the previous index
+Incrementally updated PK index for sales.orders: 20001 keys, read 1 of 16 files (snapshot 7959037694735193341) in 42 ms
+```
+
+`Built PK index …` means every file was read; `Incrementally updated PK index … read X of Y
+files` means only `X` were; `Restored PK index … from disk` means none were.
+
+### What a build reads from each file
+
+A build needs only the indexed column, but the rows a lookup returns come from the in-memory
+data-file cache (`neorunbase.iceberg.data.cache.rows`). So a build chooses per run:
+
+- If the files it has to read **fit in the data cache**, it reads their full rows and leaves
+  them in the cache. The first lookup into a freshly compacted file is then already a memory
+  hit. Because the read happens during the (background) build, no query pays for it.
+- If they **do not fit**, it reads **only the indexed column** — a fraction of the bytes on a
+  wide table — and a file's rows are read the first time a lookup lands in it.
+
+`neorunbase.iceberg.index.build.warm.cache=false` forces the column-only read always.
+
+Files are read in parallel on the scan pool (`neorunbase.iceberg.scan.threads`).
 
 !!! note "Leader-master"
     All DDL and declarations (`CREATE INDEX`, catalog changes) are performed by the cluster
@@ -173,7 +255,10 @@ DROP INDEX grp ON ice.public.events;   -- the index name is the column name
 ```
 
 A secondary index is **non-unique** (a value maps to many rows) and supports the same point
-and range predicates as the primary-key index. The declaration is stored in the replicated
+and range predicates as the primary-key index. It follows the table's snapshots by the same
+rules as the primary-key index (incremental after appends and compactions, served from the
+previous index during a compaction, one build at a time); it is kept in memory only, so it is
+rebuilt on the first query after a coordinator restart. The declaration is stored in the replicated
 metadata store, so a `CREATE INDEX` issued on one coordinator is honored by all of them; the
 index itself builds lazily on the next query. Manual secondary indexes are **always honored**,
 independent of the catalog's auto-index patterns.
@@ -223,6 +308,9 @@ JVM flag, which always wins):
 | `neorunbase.iceberg.pk.index.enabled` | `true` | Enable the PK point/range index. |
 | `neorunbase.iceberg.pk.index.persist` | `true` | Persist the index to local RocksDB for restart restore. |
 | `neorunbase.iceberg.index.patterns` | *(blank)* | Auto-index table patterns for the **default** catalog (named catalogs set their own). |
+| `neorunbase.iceberg.index.rebuild.background` | `true` | After a compaction (only "replace" snapshots since the indexed one), keep answering from the previous index while the new one is built in the background. `false` = lookups wait. |
+| `neorunbase.iceberg.index.build.threads` | `2` | Threads running those background index builds (shared by all tables of a coordinator). |
+| `neorunbase.iceberg.index.build.warm.cache` | `true` | When the files a build must read fit in the data cache, read their full rows into it; otherwise read only the indexed column. `false` = always column-only. |
 | `neorunbase.iceberg.read.cache.ttl.ms` | `30000` | Metadata cache TTL; bounds freshness for changes made by *other* engines (own writes evict eagerly). |
 | `neorunbase.iceberg.data.cache.rows` | `2000000` | Max rows held in the in-memory data-file cache (LRU). `0` disables. |
 | `neorunbase.iceberg.eqdelete.cache.files` | `1024` | Max equality-delete files whose keys are cached (LRU). |
