@@ -124,6 +124,7 @@ Both directions are verified against foreign engines rather than assumed:
 | Direction | What is proven | Engine |
 | --- | --- | --- |
 | NeorunBase **reads** another engine's v3 deletion vectors | Ontul `DELETE`s on a shared v3 table; NeorunBase must return only the survivors, on both the scan path and the per-snapshot [PK index](iceberg-serving.md#the-primary-key-index) | Ontul |
+| Another engine **compacts** a table NeorunBase is serving | Ontul runs `ALTER TABLE … EXECUTE optimize` (a "replace" snapshot) while point lookups run against NeorunBase; every lookup must return the right row, the [PK index](iceberg-serving.md#compaction-by-another-engine) must be carried over in the background rather than rebuilt, a one-partition compaction must read only that partition's new file, and a restarted coordinator must restore the index from disk | Ontul |
 | Another engine **reads** NeorunBase's delete files | NeorunBase `DELETE`/`UPDATE`/`INSERT`s; Trino must report the identical rows | Trino |
 
 ### Multi-Format Data Files (Parquet, ORC, Avro)
