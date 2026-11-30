@@ -2004,6 +2004,11 @@ for the index, persistence, maintenance, manual <code>CREATE INDEX</code>, and g
 <td>Ontul</td>
 </tr>
 <tr>
+<td>Another engine <strong>compacts</strong> a table NeorunBase is serving</td>
+<td>Ontul runs <code>ALTER TABLE … EXECUTE optimize</code> (a "replace" snapshot) while point lookups run against NeorunBase; every lookup must return the right row, the <a href="../iceberg-serving/#compaction-by-another-engine">PK index</a> must be carried over in the background rather than rebuilt, a one-partition compaction must read only that partition's new file, and a restarted coordinator must restore the index from disk</td>
+<td>Ontul</td>
+</tr>
+<tr>
 <td>Another engine <strong>reads</strong> NeorunBase's delete files</td>
 <td>NeorunBase <code>DELETE</code>/<code>UPDATE</code>/<code>INSERT</code>s; Trino must report the identical rows</td>
 <td>Trino</td>

@@ -2977,6 +2977,16 @@ knobs — see <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBas
 <td>Per-table sync task timeout.</td>
 </tr>
 <tr>
+<td><code>neorunbase.iceberg.sync.scheduler.shutdown.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>How long shutdown waits for the sync scheduler to stop. The scheduler only has to notice it was shut down, so this is short.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.worker.shutdown.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>How long shutdown waits for the sync worker pool to drain. A worker may still be finishing a table's Iceberg commit, so it gets the longer grace period. Raise both where commits are slow enough that a restart regularly abandons one mid-flight.</td>
+</tr>
+<tr>
 <td><code>neorunbase.iceberg.default.namespace</code></td>
 <td><code>lakebase</code></td>
 <td>Default Iceberg namespace, auto-created on catalog init.</td>
@@ -3046,6 +3056,21 @@ knobs — see <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBas
 <td><code>neorunbase.iceberg.pk.index.persist</code></td>
 <td><code>true</code></td>
 <td>Persist the PK index to a local RocksDB under <code>&lt;base.data.dir&gt;/iceberg-pk-index</code> so a coordinator restart restores it from disk instead of re-reading every data file from S3.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.rebuild.background</code></td>
+<td><code>true</code></td>
+<td>How lookups behave while an index (PK or declared secondary) catches up with a <strong>compaction</strong> — a range of only "replace" snapshots, where the rows are unchanged and merely moved to other files. <code>true</code>: lookups keep being answered from the previous index (its files stay on storage until the old snapshot is expired) and the new index is swapped in when ready. <code>false</code>: lookups wait for the new index. Appends, overwrites and deletes always wait, so a write is never answered from an older index.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.threads</code></td>
+<td><code>2</code></td>
+<td>Threads that run those background index builds, shared by all tables of a coordinator. Each build additionally reads its files in parallel on the scan pool.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.warm.cache</code></td>
+<td><code>true</code></td>
+<td>What an index build reads from each data file. <code>true</code>: when the files to read fit in the data cache (<code>neorunbase.iceberg.data.cache.rows</code>), read their full rows and leave them there, so the first lookup into a new file is a memory hit; when they do not fit, read only the indexed column. <code>false</code>: always read only the indexed column, and let a file's rows be read by the first lookup that lands in it.</td>
 </tr>
 <tr>
 <td><code>neorunbase.iceberg.read.cache.ttl.ms</code></td>

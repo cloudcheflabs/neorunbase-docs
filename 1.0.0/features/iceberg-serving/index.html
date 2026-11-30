@@ -1171,13 +1171,63 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#maintenance-eager-incremental" class="md-nav__link">
+  <a href="#maintenance-how-the-index-follows-the-table" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Maintenance: eager + incremental
+        Maintenance: how the index follows the table
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Maintenance: how the index follows the table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#noticing-a-new-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noticing a new snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-read-when-the-snapshot-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is read when the snapshot changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compaction-by-another-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compaction by another engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-build-reads-from-each-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a build reads from each file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2003,29 +2053,146 @@ are correct regardless of which path ran.</p>
 <p>There is <strong>no <code>CREATE INDEX</code> required</strong> for the primary-key index:</p>
 <ul>
 <li>It is <strong>built lazily</strong> on the first primary-key query against a table.</li>
-<li>It is <strong>invalidated by snapshot id</strong> — when a write produces a new snapshot the index is
-  refreshed automatically (see <em>Maintenance</em> below). No cron job, no manual rebuild.</li>
+<li>It <strong>follows the table's snapshots</strong> — when a write or a compaction produces a new snapshot
+  the index is updated automatically, incrementally where the change allows it (see
+  <em>Maintenance</em> below). No cron job, no manual rebuild.</li>
 <li>It is <strong>scoped by catalog index patterns</strong> (see <em>Governance</em> below), so a catalog with
   thousands of tables never indexes anything unintentionally.</li>
 </ul>
 <h3 id="persistence-across-restart">Persistence across restart</h3>
 <p>The index is persisted to a local RocksDB store under
 <code>&lt;neorunbase.base.data.dir&gt;/iceberg-pk-index</code>. On a coordinator restart the index is
-<strong>restored from local disk</strong> (when it still matches the current snapshot) instead of
-re-reading every data file from S3. Only <code>(file, row)</code> locations and a small file dictionary
-are stored — never row data.</p>
+<strong>restored from local disk</strong> instead of re-reading every data file from S3. Every update of
+the index — a full build and an incremental one alike — is written there.</p>
+<p>The table may have moved on while the coordinator was down — another engine appended, compacted,
+or rewrote manifests. The persisted index is then for an older snapshot, and it is still used:</p>
+<table>
+<thead>
+<tr>
+<th>Persisted index vs. current snapshot</th>
+<th>On the first lookup after the restart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same snapshot</td>
+<td>Restored as it is. No data file is read.</td>
+</tr>
+<tr>
+<td>Older snapshot, only appends / compactions since</td>
+<td>Restored, then updated incrementally: only the files the table gained are read.</td>
+</tr>
+<tr>
+<td>Older snapshot with an overwrite or delete since, or no lineage</td>
+<td>Rebuilt from every data file.</td>
+</tr>
+<tr>
+<td>are stored — never row data.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <p>Toggle with <code>neorunbase.iceberg.pk.index.persist</code> (default <code>true</code>).</p>
-<h2 id="maintenance-eager-incremental">Maintenance: eager + incremental</h2>
-<p>The index always reflects the table's current snapshot. Two mechanisms keep that cheap:</p>
-<p><strong>Eager invalidation.</strong> After a write commits a new snapshot — a native→Iceberg sync, a
-<code>MERGE INTO</code>, a row-level <a href="../iceberg-dml/"><code>DELETE</code> / <code>UPDATE</code> / <code>INSERT</code></a>, an append, or a
-CTAS — NeorunBase eagerly evicts the cached snapshot for that table across <strong>every catalog</strong>
-that exposes it, so the <em>next</em> read sees fresh data without waiting out the metadata cache TTL.</p>
-<p><strong>Incremental update.</strong> When the snapshot advances and every snapshot in between is a plain
-<strong>append</strong> (no deletes/overwrites/replaces), NeorunBase indexes <strong>only the newly added data
-files</strong> and merges them into the existing index — it does not re-read the whole table. If a
-delete or overwrite appears in the range, it safely falls back to a full rebuild.</p>
-<p>Between explicit writes the snapshot is immutable, so the index needs no work at all.</p>
+<h2 id="maintenance-how-the-index-follows-the-table">Maintenance: how the index follows the table</h2>
+<p>An index belongs to one snapshot. When the table moves to a new snapshot the index has to move
+with it, and how much work that is depends on what happened in between.</p>
+<h3 id="noticing-a-new-snapshot">Noticing a new snapshot</h3>
+<p><strong>Own writes are seen immediately.</strong> After a write commits a new snapshot — a native→Iceberg
+sync, a <code>MERGE INTO</code>, a row-level <a href="../iceberg-dml/"><code>DELETE</code> / <code>UPDATE</code> / <code>INSERT</code></a>, an append,
+or a CTAS — NeorunBase eagerly evicts the cached snapshot for that table across <strong>every
+catalog</strong> that exposes it, so the <em>next</em> read sees the new data.</p>
+<p><strong>Commits by other engines are seen after the metadata TTL.</strong> A snapshot committed by Spark,
+Trino, Ontul or any other engine is picked up by the asynchronous metadata refresh, at most
+<code>neorunbase.iceberg.read.cache.ttl.ms</code> (default 30 s) after it was committed. Until then
+NeorunBase keeps serving the snapshot it has, which is a consistent view of the table as it
+was.</p>
+<h3 id="what-is-read-when-the-snapshot-changes">What is read when the snapshot changes</h3>
+<table>
+<thead>
+<tr>
+<th>What happened since the indexed snapshot</th>
+<th>What NeorunBase does</th>
+<th>Lookups meanwhile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only <strong>appends</strong></td>
+<td>Carries the index over and reads only the data files the table gained.</td>
+<td>Wait for the update (the new rows must be visible).</td>
+</tr>
+<tr>
+<td>Only <strong>replaces</strong> — a compaction: same rows, other files</td>
+<td>Carries the index over, drops the entries of the files the table lost, and reads only the files it gained.</td>
+<td><strong>Keep being answered from the previous index</strong> while the new one is built in the background.</td>
+</tr>
+<tr>
+<td>Appends <strong>and</strong> replaces</td>
+<td>Same incremental update as above.</td>
+<td>Wait for the update.</td>
+</tr>
+<tr>
+<td>An <strong>overwrite</strong> or <strong>delete</strong> (<code>UPDATE</code> / <code>DELETE</code> / <code>MERGE</code>, an upsert sync)</td>
+<td>Rebuilds the index from every data file.</td>
+<td>Wait for the rebuild.</td>
+</tr>
+<tr>
+<td>No lineage between the two snapshots (e.g. the indexed snapshot was expired, or the table was rolled back)</td>
+<td>Rebuilds from every data file.</td>
+<td>Wait for the rebuild.</td>
+</tr>
+</tbody>
+</table>
+<p>Between snapshots the table is immutable, so the index needs no work at all.</p>
+<p>Three properties hold in every row of that table:</p>
+<ul>
+<li><strong>One build per table at a time.</strong> Lookups that arrive while an index is being built share
+  that build; they do not each start their own and read the same files again. The same is true
+  of a data file's rows: concurrent lookups landing in one uncached file read it once.</li>
+<li><strong>Deletes are applied while building.</strong> A row hidden by a position delete, a deletion vector
+  or an equality delete is never put in the index.</li>
+<li><strong>A failed build never returns a wrong answer.</strong> The query falls back to the scan path.</li>
+</ul>
+<h3 id="compaction-by-another-engine">Compaction by another engine</h3>
+<p>A compaction (Spark <code>rewrite_data_files</code>, Trino/Ontul <code>optimize</code>, …) commits a <strong>replace</strong>
+snapshot: not one row changes, but every row it touches now lives in a different file at a
+different position. An index of <code>(file, row ordinal)</code> locations therefore <em>must</em> be updated for
+those rows — there is no way around it — but it does not have to hurt:</p>
+<ul>
+<li><strong>No lookup waits.</strong> The previous index still points at the pre-compaction files, and those
+  stay on storage until the old snapshot is expired and its files are cleaned up. They hold the
+  same rows, so NeorunBase goes on answering from the previous index and swaps in the new one
+  when it is ready. Set <code>neorunbase.iceberg.index.rebuild.background=false</code> to make lookups wait
+  instead.</li>
+<li><strong>Only the rewritten files are read.</strong> A compaction that rewrites three partitions out of a
+  hundred costs three partitions' worth of reading. A compaction of the whole table reads the
+  whole table once — in the background.</li>
+<li><strong>The update is persisted</strong>, so a coordinator restart after a compaction restores the index
+  from local disk rather than rebuilding it — including when the compaction happened while the
+  coordinator was down (see <a href="#persistence-across-restart">Persistence across restart</a>).</li>
+</ul>
+<p>If the pre-compaction files disappear before the new index is ready (an aggressive
+<code>expire_snapshots</code> + orphan cleanup right behind the compaction), a lookup that needs a row
+from a missing file falls back to the scan path on the new snapshot; the answer is still
+correct, only slower for that moment.</p>
+<p>The coordinator log shows each step:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Rebuilding PK index for sales.orders in the background for snapshot 7959037694735193341; lookups keep using the previous index
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Incrementally updated PK index for sales.orders: 20001 keys, read 1 of 16 files (snapshot 7959037694735193341) in 42 ms
+</code></pre></div>
+<p><code>Built PK index …</code> means every file was read; <code>Incrementally updated PK index … read X of Y
+files</code> means only <code>X</code> were; <code>Restored PK index … from disk</code> means none were.</p>
+<h3 id="what-a-build-reads-from-each-file">What a build reads from each file</h3>
+<p>A build needs only the indexed column, but the rows a lookup returns come from the in-memory
+data-file cache (<code>neorunbase.iceberg.data.cache.rows</code>). So a build chooses per run:</p>
+<ul>
+<li>If the files it has to read <strong>fit in the data cache</strong>, it reads their full rows and leaves
+  them in the cache. The first lookup into a freshly compacted file is then already a memory
+  hit. Because the read happens during the (background) build, no query pays for it.</li>
+<li>If they <strong>do not fit</strong>, it reads <strong>only the indexed column</strong> — a fraction of the bytes on a
+  wide table — and a file's rows are read the first time a lookup lands in it.</li>
+</ul>
+<p><code>neorunbase.iceberg.index.build.warm.cache=false</code> forces the column-only read always.</p>
+<p>Files are read in parallel on the scan pool (<code>neorunbase.iceberg.scan.threads</code>).</p>
 <div class="admonition note">
 <p class="admonition-title">Leader-master</p>
 <p>All DDL and declarations (<code>CREATE INDEX</code>, catalog changes) are performed by the cluster
@@ -2040,12 +2207,12 @@ anything is read from S3.</p>
 and the predicate is then evaluated <strong>in memory</strong> against each file's per-column min/max
 bounds, so a selective query never re-reads the manifests. Files whose bounds cannot overlap
 the predicate are dropped from the plan:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- two data files, id [1,50] and id [51,100]</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">-- plans 1 file split, not 2</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- two data files, id [1,50] and id [51,100]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1">-- plans 1 file split, not 2</span>
 </code></pre></div>
 <p>The coordinator logs the outcome, which is the quickest way to confirm pruning is doing work:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Planned 1 file splits for public.events (hasDeleteFiles=false, pushdown=true)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Planned 1 file splits for public.events (hasDeleteFiles=false, pushdown=true)
 </code></pre></div>
 <p>For this to work the cached plan must retain the per-column statistics. Iceberg strips column
 bounds from a scan that carries no filter — they would be dead weight — so NeorunBase asks for
@@ -2092,12 +2259,15 @@ where a full scan costs the most. See
 <h2 id="manual-secondary-indexes">Manual secondary indexes</h2>
 <p>For columns that are <strong>not</strong> the primary key — or for external Iceberg tables that do not
 declare an identifier field at all — you can declare a secondary index explicitly:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">grp</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">grp</span><span class="p">);</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="p">;</span><span class="w">   </span><span class="c1">-- the index name is the column name</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="p">;</span><span class="w">   </span><span class="c1">-- the index name is the column name</span>
 </code></pre></div>
 <p>A secondary index is <strong>non-unique</strong> (a value maps to many rows) and supports the same point
-and range predicates as the primary-key index. The declaration is stored in the replicated
+and range predicates as the primary-key index. It follows the table's snapshots by the same
+rules as the primary-key index (incremental after appends and compactions, served from the
+previous index during a compaction, one build at a time); it is kept in memory only, so it is
+rebuilt on the first query after a coordinator restart. The declaration is stored in the replicated
 metadata store, so a <code>CREATE INDEX</code> issued on one coordinator is honored by all of them; the
 index itself builds lazily on the next query. Manual secondary indexes are <strong>always honored</strong>,
 independent of the catalog's auto-index patterns.</p>
@@ -2105,12 +2275,12 @@ independent of the catalog's auto-index patterns.</p>
 <p>A single Iceberg catalog can expose <strong>thousands of tables</strong>. Automatically indexing all of
 them would be wasteful, so the automatic primary-key index is <strong>scoped by a per-catalog table
 pattern</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">CATALOG</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">&quot;ice&quot;</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="s1">&#39;type&#39;</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;rest&#39;</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="s1">&#39;uri&#39;</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;http://polaris:8181/api/catalog&#39;</span><span class="p">,</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="p">...</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="s1">&#39;index.patterns&#39;</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;sales.*, users.tuser*, ops.events&#39;</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">CATALOG</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">&quot;ice&quot;</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="s1">&#39;type&#39;</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;rest&#39;</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="s1">&#39;uri&#39;</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;http://polaris:8181/api/catalog&#39;</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="p">...</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="s1">&#39;index.patterns&#39;</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;sales.*, users.tuser*, ops.events&#39;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">);</span>
 </code></pre></div>
 <p><code>index.patterns</code> is a comma-separated list of <code>namespace.tableGlob</code> patterns where <code>*</code> matches
 any run of characters and <code>?</code> matches one character:</p>
@@ -2173,6 +2343,21 @@ JVM flag, which always wins):</p>
 <td><code>neorunbase.iceberg.index.patterns</code></td>
 <td><em>(blank)</em></td>
 <td>Auto-index table patterns for the <strong>default</strong> catalog (named catalogs set their own).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.rebuild.background</code></td>
+<td><code>true</code></td>
+<td>After a compaction (only "replace" snapshots since the indexed one), keep answering from the previous index while the new one is built in the background. <code>false</code> = lookups wait.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.threads</code></td>
+<td><code>2</code></td>
+<td>Threads running those background index builds (shared by all tables of a coordinator).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.warm.cache</code></td>
+<td><code>true</code></td>
+<td>When the files a build must read fit in the data cache, read their full rows into it; otherwise read only the indexed column. <code>false</code> = always column-only.</td>
 </tr>
 <tr>
 <td><code>neorunbase.iceberg.read.cache.ttl.ms</code></td>
