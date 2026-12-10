@@ -125,6 +125,21 @@ All five take named arguments (PostgreSQL `name => value` form). See [Graph Trav
 
 NeorunBase implements `pg_catalog` and `information_schema` virtual catalogs, enabling standard PostgreSQL introspection commands in `psql` — including `\d`, `\dt`, `\dt+`, `\di`, `\dv`, `\ds`, `\dn` (schemas), `\du` (roles), `\df` (functions), `\dp` (privileges), and `\l` (databases). `\di` reports each index's **method** (`index (btree)` / `index (fts)` / `index (hnsw)`), so an index created without a `USING` clause — a BTREE that cannot serve `@@` or a vector search — is visible as such rather than indistinguishable from the index you meant to build. The same catalog patterns also drive JDBC `DatabaseMetaData.getSchemas()` / `getTables()` / column-detail queries, so JDBC-based tools (BI/ETL clients, IDE database explorers) can discover NeorunBase tables without any custom shim.
 
+### JDBC `DatabaseMetaData`
+
+The catalog queries the PostgreSQL JDBC driver sends for `DatabaseMetaData` are answered with the columns the JDBC specification names, so tools that discover schemas through the driver (BI tools, SQL IDEs, query engines with a PostgreSQL connector) see NeorunBase tables without special handling:
+
+| Call | Answered with |
+| --- | --- |
+| `getSchemas()` | `TABLE_SCHEM`, `TABLE_CATALOG` |
+| `getTables()` | the ten JDBC columns (`TABLE_CAT`, `TABLE_SCHEM`, `TABLE_NAME`, `TABLE_TYPE`, …); schema and table name patterns and the `types` filter are applied. Every relation is reported as `TABLE` |
+| `getColumns()` | type, size, nullability, ordinal position and auto-increment for every column, including `SERIAL`, `JSONB`, `VECTOR` and `TIMESTAMP` columns |
+| `getPrimaryKeys()` | `COLUMN_NAME`, `KEY_SEQ`, `PK_NAME` (`<table>_pkey`) |
+
+`TABLE_CAT` is `neorunbase`, which is also what `current_database()` and `current_catalog` return. This is tested against pgjdbc **42.7.4**, **42.7.7** and **42.7.14**, in both simple and extended query mode — the driver changed the shape of these queries in 42.7.5 (quoted result aliases, `current_database()` for the catalog column), and releases before NeorunBase 1.1.0 did not answer the newer form.
+
+`information_schema.tables`, `information_schema.columns` and `information_schema.schemata` accept a column list, a `WHERE` of `=`, `<>`, `LIKE`, `IN`, `IS NULL` conditions joined by `AND`, `ORDER BY`, `LIMIT` and `count(*)`.
+
 ## Extended Query Protocol
 
 The pg-wire implementation supports the full extended query flow — Parse / Bind / Describe / Execute / Sync — so JDBC clients using `PreparedStatement` work the same as simple-mode `Statement`s. Bound parameters are accepted in either text or binary format; the server decodes the binary wire format per the type OID declared in Parse (covering `INT2`/`INT4`/`INT8`, `FLOAT4`/`FLOAT8`, `BOOL`, `TEXT`/`VARCHAR`/`BPCHAR`, `BYTEA`, `UUID`, `DATE`, `TIMESTAMP`, `TIMESTAMPTZ`).

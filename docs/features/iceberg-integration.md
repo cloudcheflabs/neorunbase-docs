@@ -115,7 +115,15 @@ Adding a column to a NeorunBase table (`ALTER TABLE … ADD COLUMN …`) is prop
 
 NeorunBase reads **and writes** tables in both Iceberg format-version 2 and 3. On v3, deleted rows are recorded as **deletion vectors** — a roaring bitmap of deleted row positions stored in a [Puffin](https://iceberg.apache.org/puffin-spec/) `deletion-vector-v1` blob, in place of position-delete files. NeorunBase applies vectors written by other engines (Ontul, Trino, Spark) transparently, and writes them itself when a row-level `DELETE` or `UPDATE` runs against a v3 table.
 
-New tables created by NeorunBase are v2 by default; opt into v3 with `-Dneorunbase.iceberg.format.version=3` (or `NEORUNBASE_ICEBERG_FORMAT_VERSION=3`).
+New tables created by NeorunBase are **format-version 3** by default, as of 1.1.0 (1.0.0 created v2 tables). The version is set by `neorunbase.iceberg.format.version` in `neorunbase.properties` — or `-Dneorunbase.iceberg.format.version=…` / `NEORUNBASE_ICEBERG_FORMAT_VERSION`:
+
+| Value | Tables NeorunBase creates |
+| --- | --- |
+| `3` (default) | format-version 3 — row-level deletes are written as deletion vectors |
+| `2` | format-version 2 — row-level deletes are written as position-delete files. Use this when an engine that reads the tables cannot read v3 |
+| *(blank)* | whatever the catalog decides (its `table-default.format-version`, or the Iceberg library default) |
+
+The setting applies to tables NeorunBase **creates**; an existing table keeps its version, and v2 and v3 tables are read and written side by side. Any other value is rejected when the table is created.
 
 Which delete form NeorunBase *writes* depends on the path. The CDC sync writes **equality deletes** on both v2 and v3, because it upserts by primary key and equality deletes remain valid in v3. A row-level `DELETE` or `UPDATE` writes **positional** deletes instead — a parquet position-delete file on v2, a Puffin deletion vector on v3 — see [Row-Level DML on Iceberg Tables](iceberg-dml.md).
 
