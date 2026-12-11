@@ -106,6 +106,8 @@ Losing the master key makes all encrypted on-disk state and KMS-wrapped DEKs unr
 | --- | --- | --- |
 | `neorunbase.admin.http.port` | `8080` | TCP port for the admin HTTP server (management REST API + static admin UI). Non-leaders proxy leader-only calls to the leader over this port. |
 | `neorunbase.admin.ui.static.path` | `./admin-ui` | Filesystem path to the built React admin-ui assets served as static files. |
+| `neorunbase.admin.list.page.default.limit` | `50` | Admin API list endpoints (tables, shard distribution by table, IAM users / groups / policies, STS sessions, KMS keys, Iceberg tables, backup history, backup snapshots): page size when a request asks for a page (`offset` or `q`) without `limit`. A request with none of `offset`, `limit`, `q` still gets the whole list in the pre-1.1.0 shape. |
+| `neorunbase.admin.list.page.max.limit` | `500` | Largest page size those endpoints serve; a larger `limit` is brought down to this value. The response's `limit` field carries the value actually used. |
 | `neorunbase.admin.worker.threads` | `256` | Thread pool executing admin HTTP requests. Code default is `4` if unset. |
 | `neorunbase.admin.jwt.expiry.ms` | `86400000` | Lifetime of an issued admin UI JWT (24h). Tokens are signed with SHA-256 of the master key, so rotating it invalidates outstanding tokens. |
 | `neorunbase.admin.http.max.content.length` | `10485760` | Maximum accepted admin HTTP request body size (10 MiB). |
