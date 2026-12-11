@@ -1437,6 +1437,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/admin-password-recovery/" class="md-nav__link">
         
   
@@ -2072,6 +2100,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        License
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4032,6 +4071,28 @@ unset. See <a href="../../features/sso/">Single Sign-On</a> for how the two surf
 <td><code>neorunbase.index.prewarm.catalog.wait.seconds</code></td>
 <td><code>120</code></td>
 <td>How long the sweep keeps waiting for the catalog to report any table before giving up. A coordinator can win leadership before its catalog has finished syncing, and a sweep at that moment sees zero tables and warms nothing — "no tables" and "not synced yet" look identical from the coordinator's side. An <strong>empty</strong> table list is therefore treated as not-ready and retried inside this window; a non-empty one is taken at face value, so a cluster whose tables genuinely carry no vector or full-text index finishes at once.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="license">License</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.license.key</code></td>
+<td>(empty)</td>
+<td>A license key the leader verifies and installs at startup; it is stored in the cluster metadata and stays after this setting is removed. An invalid key is logged and ignored. See <a href="../../features/license/">License</a>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.license.check.interval.ms</code></td>
+<td><code>3600000</code></td>
+<td>How often the leader records the latest time the cluster has seen (so the evaluation cannot be extended by moving the clock back), takes a key from <code>neorunbase.license.key</code>, and logs the license state.</td>
 </tr>
 </tbody>
 </table>
