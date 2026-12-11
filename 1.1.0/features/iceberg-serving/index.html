@@ -1,0 +1,2473 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/neorunbase-docs/1.1.0/features/iceberg-serving/">
+      
+      
+        <link rel="prev" href="../iceberg-integration/">
+      
+      
+        <link rel="next" href="../iceberg-dml/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/neorunbase-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Iceberg Serving (LakeBase) - NeorunBase</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#iceberg-serving-lakebase" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NeorunBase" class="md-header__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NeorunBase
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Iceberg Serving (LakeBase)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../postgresql-compatibility/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../configuration/configuration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NeorunBase" class="md-nav__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    NeorunBase
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NeorunBase Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NGINX Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-correctness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Correctness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replication-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication & High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication (DR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology-aware-placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Shard Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reactive-shard-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactive Shard Repair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../per-table-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-Table Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Transactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption at Rest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pg-wire-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pg-wire TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Serving (LakeBase)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Serving (LakeBase)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-iceberg-alone-is-slow-to-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Iceberg alone is slow to serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-primary-key-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The primary-key index
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The primary-key index">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supported-predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported predicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fully-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fully automatic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#persistence-across-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistence across restart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-how-the-index-follows-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintenance: how the index follows the table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Maintenance: how the index follows the table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#noticing-a-new-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noticing a new snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-read-when-the-snapshot-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is read when the snapshot changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compaction-by-another-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compaction by another engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-build-reads-from-each-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a build reads from each file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scan-path-pruning-for-everything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scan-path pruning for everything else
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scan-path pruning for everything else">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#count-without-a-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        count(*) without a WHERE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-secondary-indexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual secondary indexes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#governance-which-tables-get-indexed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance: which tables get indexed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-in-iceberg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays in Iceberg
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-dml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Row-Level DML on Iceberg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kafka-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vector-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../full-text-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full-Text Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hybrid-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Traversal & Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity and Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Federation (ontul)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="iceberg-serving-lakebase">Iceberg Serving (LakeBase)</h1>
+<p>NeorunBase serves Apache Iceberg tables as a <strong>LakeBase</strong>: a low-latency, high-QPS
+<em>serving</em> layer over the open lakehouse, <strong>without copying rows into NeorunBase's own
+storage</strong>. A <code>SELECT</code> with a primary-key predicate on an Iceberg table is answered in
+<strong>single-digit milliseconds at thousands of QPS</strong> — comparable to, and in the point-lookup
+case faster than, a native RocksDB read — while the data itself stays in Iceberg/S3 and
+remains readable by every other engine (Spark, Trino, Flink, …).</p>
+<p>Analytics (large scans, joins, aggregations) belong on an analytical engine; NeorunBase's
+job here is <strong>serving</strong>: fast point and range reads of governed Iceberg tables.</p>
+<div class="admonition info">
+<p class="admonition-title">How fast?</p>
+<p>On a 20,000-row table split across 8 data files, 16 concurrent clients over the
+PostgreSQL wire protocol: <strong>point lookup ≈ 9,000 TPS / ~1.8 ms</strong>, <strong>range scan
+(<code>BETWEEN</code>) ≈ 9,000 TPS / ~1.8 ms</strong>. Without the index the same workload is a
+multi-file S3 scan at tens of TPS and hundreds of milliseconds.</p>
+</div>
+<h2 id="why-iceberg-alone-is-slow-to-serve">Why Iceberg alone is slow to serve</h2>
+<p>Iceberg is an excellent <em>table format</em>, but it has <strong>no row-level index</strong>. Its only pruning
+inputs are:</p>
+<ul>
+<li><strong>partition values</strong>, and</li>
+<li><strong>per-file column min/max statistics</strong> (used to skip whole data files).</li>
+</ul>
+<p>For a serving workload these are often not enough:</p>
+<ul>
+<li>Primary keys are frequently <strong>hash-distributed across files</strong> (e.g. a NeorunBase native
+  table synced to Iceberg shards rows by primary key), so every file's <code>[min, max]</code> for the
+  key column overlaps and min/max pruning cannot isolate a single file.</li>
+<li>Even when pruning isolates one file, that file still has to be read from S3 and scanned
+  row by row to find the one matching row.</li>
+</ul>
+<p>NeorunBase closes this gap with a <strong>secondary index that stores locations only</strong> — never the
+row data. This is the LakeBase "pointer index": the keys and their <code>(file, row)</code> locations
+live in NeorunBase; the rows stay in Iceberg.</p>
+<h2 id="the-primary-key-index">The primary-key index</h2>
+<p>For an Iceberg table that declares a <strong>single identifier (primary-key) field</strong>, NeorunBase
+keeps a per-snapshot ordered map:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>primary key  -&gt;  (data file, row ordinal)
+</code></pre></div>
+<p>A serving query then resolves the matching key(s) and reads <strong>only the matching rows</strong> from
+the (cached) data files — no multi-file scan, no data-node round trip.</p>
+<h3 id="supported-predicates">Supported predicates</h3>
+<p>The index fast path activates when the <code>WHERE</code> clause filters the indexed column with any of:</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equality</td>
+<td><code>WHERE id = 42</code></td>
+</tr>
+<tr>
+<td><code>IN</code> list</td>
+<td><code>WHERE id IN (1, 2, 3)</code></td>
+</tr>
+<tr>
+<td><code>BETWEEN</code></td>
+<td><code>WHERE id BETWEEN 100 AND 199</code></td>
+</tr>
+<tr>
+<td>Range comparison</td>
+<td><code>WHERE id &gt;= 1000</code>, <code>WHERE id &lt; 50</code></td>
+</tr>
+<tr>
+<td><code>AND</code> of the above on the same column</td>
+<td><code>WHERE id &gt;= 100 AND id &lt;= 199</code></td>
+</tr>
+</tbody>
+</table>
+<p>The index is an <strong>ordered</strong> structure, so range predicates are served by an in-memory range
+scan over the keys. Constant-folded bounds (e.g. <code>id BETWEEN :lo AND :lo + 99</code>) are evaluated
+before lookup. Any other predicate shape (or a column without an index) falls back to the
+normal scan path, and the full <code>WHERE</code> is always re-applied to the returned rows so results
+are correct regardless of which path ran.</p>
+<p>Range lookups require an ordered key type (integer, bigint, or string/uuid). Other key types
+(decimal, float) support equality/<code>IN</code> only.</p>
+<h3 id="fully-automatic">Fully automatic</h3>
+<p>There is <strong>no <code>CREATE INDEX</code> required</strong> for the primary-key index:</p>
+<ul>
+<li>It is <strong>built lazily</strong> on the first primary-key query against a table.</li>
+<li>It <strong>follows the table's snapshots</strong> — when a write or a compaction produces a new snapshot
+  the index is updated automatically, incrementally where the change allows it (see
+  <em>Maintenance</em> below). No cron job, no manual rebuild.</li>
+<li>It is <strong>scoped by catalog index patterns</strong> (see <em>Governance</em> below), so a catalog with
+  thousands of tables never indexes anything unintentionally.</li>
+</ul>
+<h3 id="persistence-across-restart">Persistence across restart</h3>
+<p>The index is persisted to a local RocksDB store under
+<code>&lt;neorunbase.base.data.dir&gt;/iceberg-pk-index</code>. On a coordinator restart the index is
+<strong>restored from local disk</strong> instead of re-reading every data file from S3. Every update of
+the index — a full build and an incremental one alike — is written there.</p>
+<p>The table may have moved on while the coordinator was down — another engine appended, compacted,
+or rewrote manifests. The persisted index is then for an older snapshot, and it is still used:</p>
+<table>
+<thead>
+<tr>
+<th>Persisted index vs. current snapshot</th>
+<th>On the first lookup after the restart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same snapshot</td>
+<td>Restored as it is. No data file is read.</td>
+</tr>
+<tr>
+<td>Older snapshot, only appends / compactions since</td>
+<td>Restored, then updated incrementally: only the files the table gained are read.</td>
+</tr>
+<tr>
+<td>Older snapshot with an overwrite or delete since, or no lineage</td>
+<td>Rebuilt from every data file.</td>
+</tr>
+<tr>
+<td>are stored — never row data.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Toggle with <code>neorunbase.iceberg.pk.index.persist</code> (default <code>true</code>).</p>
+<h2 id="maintenance-how-the-index-follows-the-table">Maintenance: how the index follows the table</h2>
+<p>An index belongs to one snapshot. When the table moves to a new snapshot the index has to move
+with it, and how much work that is depends on what happened in between.</p>
+<h3 id="noticing-a-new-snapshot">Noticing a new snapshot</h3>
+<p><strong>Own writes are seen immediately.</strong> After a write commits a new snapshot — a native→Iceberg
+sync, a <code>MERGE INTO</code>, a row-level <a href="../iceberg-dml/"><code>DELETE</code> / <code>UPDATE</code> / <code>INSERT</code></a>, an append,
+or a CTAS — NeorunBase eagerly evicts the cached snapshot for that table across <strong>every
+catalog</strong> that exposes it, so the <em>next</em> read sees the new data.</p>
+<p><strong>Commits by other engines are seen after the metadata TTL.</strong> A snapshot committed by Spark,
+Trino, Ontul or any other engine is picked up by the asynchronous metadata refresh, at most
+<code>neorunbase.iceberg.read.cache.ttl.ms</code> (default 30 s) after it was committed. Until then
+NeorunBase keeps serving the snapshot it has, which is a consistent view of the table as it
+was.</p>
+<h3 id="what-is-read-when-the-snapshot-changes">What is read when the snapshot changes</h3>
+<table>
+<thead>
+<tr>
+<th>What happened since the indexed snapshot</th>
+<th>What NeorunBase does</th>
+<th>Lookups meanwhile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only <strong>appends</strong></td>
+<td>Carries the index over and reads only the data files the table gained.</td>
+<td>Wait for the update (the new rows must be visible).</td>
+</tr>
+<tr>
+<td>Only <strong>replaces</strong> — a compaction: same rows, other files</td>
+<td>Carries the index over, drops the entries of the files the table lost, and reads only the files it gained.</td>
+<td><strong>Keep being answered from the previous index</strong> while the new one is built in the background.</td>
+</tr>
+<tr>
+<td>Appends <strong>and</strong> replaces</td>
+<td>Same incremental update as above.</td>
+<td>Wait for the update.</td>
+</tr>
+<tr>
+<td>An <strong>overwrite</strong> or <strong>delete</strong> (<code>UPDATE</code> / <code>DELETE</code> / <code>MERGE</code>, an upsert sync)</td>
+<td>Rebuilds the index from every data file.</td>
+<td>Wait for the rebuild.</td>
+</tr>
+<tr>
+<td>No lineage between the two snapshots (e.g. the indexed snapshot was expired, or the table was rolled back)</td>
+<td>Rebuilds from every data file.</td>
+<td>Wait for the rebuild.</td>
+</tr>
+</tbody>
+</table>
+<p>Between snapshots the table is immutable, so the index needs no work at all.</p>
+<p>Three properties hold in every row of that table:</p>
+<ul>
+<li><strong>One build per table at a time.</strong> Lookups that arrive while an index is being built share
+  that build; they do not each start their own and read the same files again. The same is true
+  of a data file's rows: concurrent lookups landing in one uncached file read it once.</li>
+<li><strong>Deletes are applied while building.</strong> A row hidden by a position delete, a deletion vector
+  or an equality delete is never put in the index.</li>
+<li><strong>A failed build never returns a wrong answer.</strong> The query falls back to the scan path.</li>
+</ul>
+<h3 id="compaction-by-another-engine">Compaction by another engine</h3>
+<p>A compaction (Spark <code>rewrite_data_files</code>, Trino/Ontul <code>optimize</code>, …) commits a <strong>replace</strong>
+snapshot: not one row changes, but every row it touches now lives in a different file at a
+different position. An index of <code>(file, row ordinal)</code> locations therefore <em>must</em> be updated for
+those rows — there is no way around it — but it does not have to hurt:</p>
+<ul>
+<li><strong>No lookup waits.</strong> The previous index still points at the pre-compaction files, and those
+  stay on storage until the old snapshot is expired and its files are cleaned up. They hold the
+  same rows, so NeorunBase goes on answering from the previous index and swaps in the new one
+  when it is ready. Set <code>neorunbase.iceberg.index.rebuild.background=false</code> to make lookups wait
+  instead.</li>
+<li><strong>Only the rewritten files are read.</strong> A compaction that rewrites three partitions out of a
+  hundred costs three partitions' worth of reading. A compaction of the whole table reads the
+  whole table once — in the background.</li>
+<li><strong>The update is persisted</strong>, so a coordinator restart after a compaction restores the index
+  from local disk rather than rebuilding it — including when the compaction happened while the
+  coordinator was down (see <a href="#persistence-across-restart">Persistence across restart</a>).</li>
+</ul>
+<p>If the pre-compaction files disappear before the new index is ready (an aggressive
+<code>expire_snapshots</code> + orphan cleanup right behind the compaction), a lookup that needs a row
+from a missing file falls back to the scan path on the new snapshot; the answer is still
+correct, only slower for that moment.</p>
+<p>The coordinator log shows each step:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Rebuilding PK index for sales.orders in the background for snapshot 7959037694735193341; lookups keep using the previous index
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Incrementally updated PK index for sales.orders: 20001 keys, read 1 of 16 files (snapshot 7959037694735193341) in 42 ms
+</code></pre></div>
+<p><code>Built PK index …</code> means every file was read; <code>Incrementally updated PK index … read X of Y
+files</code> means only <code>X</code> were; <code>Restored PK index … from disk</code> means none were.</p>
+<h3 id="what-a-build-reads-from-each-file">What a build reads from each file</h3>
+<p>A build needs only the indexed column, but the rows a lookup returns come from the in-memory
+data-file cache (<code>neorunbase.iceberg.data.cache.rows</code>). So a build chooses per run:</p>
+<ul>
+<li>If the files it has to read <strong>fit in the data cache</strong>, it reads their full rows and leaves
+  them in the cache. The first lookup into a freshly compacted file is then already a memory
+  hit. Because the read happens during the (background) build, no query pays for it.</li>
+<li>If they <strong>do not fit</strong>, it reads <strong>only the indexed column</strong> — a fraction of the bytes on a
+  wide table — and a file's rows are read the first time a lookup lands in it.</li>
+</ul>
+<p><code>neorunbase.iceberg.index.build.warm.cache=false</code> forces the column-only read always.</p>
+<p>Files are read in parallel on the scan pool (<code>neorunbase.iceberg.scan.threads</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Leader-master</p>
+<p>All DDL and declarations (<code>CREATE INDEX</code>, catalog changes) are performed by the cluster
+<strong>leader</strong> (followers transparently forward them), and declarations are written to the
+replicated metadata store, so they are honored cluster-wide.</p>
+</div>
+<h2 id="scan-path-pruning-for-everything-else">Scan-path pruning for everything else</h2>
+<p>A predicate the index cannot answer — a non-indexed column, or a <code>WHERE</code> touching more than
+one column — falls back to the scan path, which still prunes at <strong>file</strong> granularity before
+anything is read from S3.</p>
+<p>The file plan is built once per snapshot and cached (<code>neorunbase.iceberg.plan.cache.enabled</code>),
+and the predicate is then evaluated <strong>in memory</strong> against each file's per-column min/max
+bounds, so a selective query never re-reads the manifests. Files whose bounds cannot overlap
+the predicate are dropped from the plan:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- two data files, id [1,50] and id [51,100]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1">-- plans 1 file split, not 2</span>
+</code></pre></div>
+<p>The coordinator logs the outcome, which is the quickest way to confirm pruning is doing work:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Planned 1 file splits for public.events (hasDeleteFiles=false, pushdown=true)
+</code></pre></div>
+<p>For this to work the cached plan must retain the per-column statistics. Iceberg strips column
+bounds from a scan that carries no filter — they would be dead weight — so NeorunBase asks for
+them explicitly when it builds the cached plan. The cost is a modest amount of coordinator
+memory per file; the benefit is that the plan can be reused across queries with completely
+different predicates and still prune each one.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A predicate on the primary key alone never reaches this path — the PK index answers it
+before a plan is consulted at all. Pruning matters for the other predicates.</p>
+</div>
+<h3 id="count-without-a-where"><code>count(*)</code> without a WHERE</h3>
+<p>An unfiltered <code>SELECT count(*)</code> is answered from metadata whenever metadata can answer it
+<strong>exactly</strong> — no data file is read:</p>
+<table>
+<thead>
+<tr>
+<th>Table state</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No delete files</td>
+<td>Sum of each data file's <code>record_count</code>.</td>
+</tr>
+<tr>
+<td><strong>v3 deletion vectors only</strong></td>
+<td><code>sum(data.record_count) − sum(dv.record_count)</code>, still exact: a deletion vector is 1:1 with its data file, so no position can be subtracted twice.</td>
+</tr>
+<tr>
+<td>v2 position deletes</td>
+<td>Scanned. Two position-delete files may legally list the same <code>(file, pos)</code>, so subtracting record counts could over-delete.</td>
+</tr>
+<tr>
+<td>Equality deletes</td>
+<td>Scanned. They match by key; the live-row impact is not in the metadata.</td>
+</tr>
+</tbody>
+</table>
+<p>So a v3 serving table keeps answering <code>count(*)</code> in constant time after a <code>DELETE</code>, which is
+where a full scan costs the most. See
+<a href="../iceberg-dml/#count-after-a-delete">Row-Level DML on Iceberg Tables</a>.</p>
+<h2 id="manual-secondary-indexes">Manual secondary indexes</h2>
+<p>For columns that are <strong>not</strong> the primary key — or for external Iceberg tables that do not
+declare an identifier field at all — you can declare a secondary index explicitly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">grp</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ice</span><span class="p">.</span><span class="k">public</span><span class="p">.</span><span class="n">events</span><span class="p">;</span><span class="w">   </span><span class="c1">-- the index name is the column name</span>
+</code></pre></div>
+<p>A secondary index is <strong>non-unique</strong> (a value maps to many rows) and supports the same point
+and range predicates as the primary-key index. It follows the table's snapshots by the same
+rules as the primary-key index (incremental after appends and compactions, served from the
+previous index during a compaction, one build at a time); it is kept in memory only, so it is
+rebuilt on the first query after a coordinator restart. The declaration is stored in the replicated
+metadata store, so a <code>CREATE INDEX</code> issued on one coordinator is honored by all of them; the
+index itself builds lazily on the next query. Manual secondary indexes are <strong>always honored</strong>,
+independent of the catalog's auto-index patterns.</p>
+<h2 id="governance-which-tables-get-indexed">Governance: which tables get indexed</h2>
+<p>A single Iceberg catalog can expose <strong>thousands of tables</strong>. Automatically indexing all of
+them would be wasteful, so the automatic primary-key index is <strong>scoped by a per-catalog table
+pattern</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">CATALOG</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">&quot;ice&quot;</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="s1">&#39;type&#39;</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;rest&#39;</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="s1">&#39;uri&#39;</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;http://polaris:8181/api/catalog&#39;</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="p">...</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="s1">&#39;index.patterns&#39;</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;sales.*, users.tuser*, ops.events&#39;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">);</span>
+</code></pre></div>
+<p><code>index.patterns</code> is a comma-separated list of <code>namespace.tableGlob</code> patterns where <code>*</code> matches
+any run of characters and <code>?</code> matches one character:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sales.*</code></td>
+<td>every table in the <code>sales</code> namespace</td>
+</tr>
+<tr>
+<td><code>users.tuser*</code></td>
+<td>tables in <code>users</code> whose name starts with <code>tuser</code></td>
+</tr>
+<tr>
+<td><code>ops.events</code></td>
+<td>exactly <code>ops.events</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Blank (the default) = opt-in OFF</strong>: no table in the catalog is auto-indexed. This makes a
+  large catalog safe by default.</li>
+<li>Changing the patterns (via <code>ALTER CATALOG</code> or the Admin UI) takes effect on the next query:
+  newly matching tables get indexed, no-longer-matching tables stop using the index.</li>
+<li>Manually declared secondary indexes ignore this setting (they are an explicit opt-in for
+  their table).</li>
+</ul>
+<p>The pattern can also be set in the <strong>Admin UI → Catalogs</strong> form ("Index table patterns"), or
+for the startup default catalog via <code>neorunbase.iceberg.index.patterns</code> in
+<code>neorunbase.properties</code>.</p>
+<h2 id="configuration">Configuration</h2>
+<p>All serving knobs live in <code>neorunbase.properties</code> (and may be overridden with a matching <code>-D</code>
+JVM flag, which always wins):</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iceberg.pk.index.enabled</code></td>
+<td><code>true</code></td>
+<td>Enable the PK point/range index.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.pk.index.persist</code></td>
+<td><code>true</code></td>
+<td>Persist the index to local RocksDB for restart restore.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.patterns</code></td>
+<td><em>(blank)</em></td>
+<td>Auto-index table patterns for the <strong>default</strong> catalog (named catalogs set their own).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.rebuild.background</code></td>
+<td><code>true</code></td>
+<td>After a compaction (only "replace" snapshots since the indexed one), keep answering from the previous index while the new one is built in the background. <code>false</code> = lookups wait.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.threads</code></td>
+<td><code>2</code></td>
+<td>Threads running those background index builds (shared by all tables of a coordinator).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.warm.cache</code></td>
+<td><code>true</code></td>
+<td>When the files a build must read fit in the data cache, read their full rows into it; otherwise read only the indexed column. <code>false</code> = always column-only.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.read.cache.ttl.ms</code></td>
+<td><code>30000</code></td>
+<td>Metadata cache TTL; bounds freshness for changes made by <em>other</em> engines (own writes evict eagerly).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.data.cache.rows</code></td>
+<td><code>2000000</code></td>
+<td>Max rows held in the in-memory data-file cache (LRU). <code>0</code> disables.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.eqdelete.cache.files</code></td>
+<td><code>1024</code></td>
+<td>Max equality-delete files whose keys are cached (LRU).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.plan.cache.enabled</code></td>
+<td><code>true</code></td>
+<td>Cache the per-snapshot file plan + do in-memory min/max pruning.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.scan.threads</code></td>
+<td><code>16</code></td>
+<td>Parallel scan pool for delete-bearing table reads.</td>
+</tr>
+<tr>
+<td><code>neorunbase.plan.cache.size</code></td>
+<td><code>2000</code></td>
+<td>Coordinator SQL plan cache size (parsed non-aggregation SELECTs).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-stays-in-iceberg">What stays in Iceberg</h2>
+<p>The index and caches are <strong>acceleration structures, not a copy of the data</strong>:</p>
+<ul>
+<li>Row data is never moved into NeorunBase storage; the index holds only keys and
+  <code>(file, row)</code> locations.</li>
+<li>Other engines continue to read and write the table normally.</li>
+<li>A dropped index, a disabled index, or a cold cache only affects latency — never
+  correctness. The serving query transparently falls back to scanning Iceberg.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../iceberg-integration/">Iceberg Integration</a> — sync, partitioning, multi-format reads.</li>
+<li><a href="../catalogs/">Catalogs</a> — registering and governing Iceberg catalogs.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

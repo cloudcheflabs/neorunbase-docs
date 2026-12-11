@@ -1,0 +1,4464 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/neorunbase-docs/1.1.0/configuration/configuration/">
+      
+      
+        <link rel="prev" href="../../features/nic-fail-safety/">
+      
+      
+        <link rel="next" href="../../operations/operations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/neorunbase-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Configuration Reference - NeorunBase</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NeorunBase" class="md-header__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NeorunBase
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../features/postgresql-compatibility/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NeorunBase" class="md-nav__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    NeorunBase
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NeorunBase Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NGINX Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/postgresql-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/sql-correctness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Correctness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/distributed-sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/replication-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication & High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication (DR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/topology-aware-placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Shard Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/reactive-shard-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactive Shard Repair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/per-table-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-Table Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/transactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Transactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption at Rest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/pg-wire-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pg-wire TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/catalogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iceberg-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Serving (LakeBase)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iceberg-dml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Row-Level DML on Iceberg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/kafka-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/vector-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/full-text-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full-Text Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/hybrid-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Traversal & Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity and Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iam-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/iam-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Federation (ontul)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-sources-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Sources &amp; Precedence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinator-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordinator Node
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Node
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging &amp; Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kms-key-management-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KMS (Key Management Service)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-http-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin HTTP Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Collection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-store-coordinator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Store (Coordinator)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-at-rest-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data At-Rest Encryption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol Compression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iceberg-catalog-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iceberg Catalog Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Iceberg Catalog Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iceberg-write-audit-publish-wap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iceberg Write-Audit-Publish (WAP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iceberg-serving-lakebase-read-path-pk-index-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iceberg Serving (LakeBase) Read Path &amp; PK Index Tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kafka-consumer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kafka Consumer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iam-identity-access-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAM (Identity &amp; Access Management)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IAM (Identity &amp; Access Management)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iam-authority-mode-federation-with-ontul" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAM Authority Mode &amp; Federation with ontul
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admin-recovery-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin Recovery Socket
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication-password-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication — Password Storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-sign-on-oidc-saml-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Sign-On (OIDC / SAML / LDAP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Single Sign-On (OIDC / SAML / LDAP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identity-mapping-all-three-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity mapping (all three providers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openid-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenID Connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saml-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAML 2.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ldap-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LDAP / Active Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-ahead-log-wal-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write-Ahead Log (WAL) &amp; Encryption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#row-data-storage-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row-Data Storage Mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bitrot-scrubber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bitrot Scrubber
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-protocol-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Protocol Tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-node-periodic-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Node Periodic Tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pg-wire-protocol-server-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PG Wire Protocol Server Tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-ann-fts-index-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vector ANN &amp; FTS Index Maintenance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vector ANN &amp; FTS Index Maintenance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resident-ann-hnsw-memory-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resident ANN (HNSW) Memory Budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#index-prewarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index Prewarm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graph-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph Traversal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#csr-adjacency-graph-acceleration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSR Adjacency (Graph Acceleration)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distributed-search-scatter-fts-vector-hybrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distributed Search Scatter (FTS / Vector / Hybrid)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distributed-pagerank-bsp-pregel-lite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distributed PageRank (BSP / Pregel-lite)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinator-cluster-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordinator Cluster Sync
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinator-query-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordinator Query Execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cluster-bootstrap-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cluster Bootstrap Fetch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sticky-leader-election" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sticky Leader Election
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distributed-query-ddl-timeouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distributed Query / DDL Timeouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read Placement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disk-repair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disk Repair
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shard-disk-repair-balancing-rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shard / Disk Repair &amp; Balancing RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reactive-shard-repair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reactive Shard Repair
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dr-site-replication-wal-streamer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DR / Site Replication (WAL Streamer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jvm-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JVM Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="configuration">Configuration</h1>
+<p>NeorunBase is configured through <code>conf/neorunbase.properties</code> in the release archive. Every property has a sensible default; you typically only override cluster identity, ZooKeeper connection, advertised hostnames, ports, and whichever feature toggles (Iceberg, Kafka, encryption, scrubber) your deployment uses.</p>
+<h2 id="configuration-sources-precedence">Configuration Sources &amp; Precedence</h2>
+<p>NeorunBase resolves each configuration key from three sources, <strong>in order</strong>:</p>
+<ol>
+<li><strong>JVM system property</strong> — e.g. <code>-Dneorunbase.coordinator.pg.port=5433</code> on the command line.</li>
+<li><strong>Environment variable</strong> — e.g. <code>NEORUNBASE_COORDINATOR_PG_PORT=5433</code>. The mapping is <strong>uppercase with dots replaced by underscores</strong>.</li>
+<li><strong>Properties file</strong> — <code>conf/neorunbase.properties</code>, the on-disk default.</li>
+</ol>
+<p>A higher source always wins. This lets the start scripts in <code>bin/</code> override individual settings on the command line (the example launcher uses this to start two Data Nodes on different ports from a single config file), and lets containerized or systemd-managed deployments inject ports, hostnames, and key material via environment variables without rewriting the file.</p>
+<p>Property values can reference other properties with <code>${...}</code> substitution. For example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">neorunbase.base.data.dir</span><span class="o">=</span><span class="s">./data</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">neorunbase.datanode.data.dir</span><span class="o">=</span><span class="s">${neorunbase.base.data.dir}/shards</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">neorunbase.wal.directory</span><span class="o">=</span><span class="s">${neorunbase.base.data.dir}/wal</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Container persistence</p>
+<p><code>neorunbase.base.data.dir</code> is the root of all on-disk state (shards, WAL, KMS, IAM, metadata, logs, metrics). In containers it <strong>must</strong> be a persistent mount, otherwise all cluster state is lost on restart.</p>
+</div>
+<h2 id="master-key">Master Key</h2>
+<p>Every NeorunBase server process reads a master key from the environment variable named by <code>neorunbase.kms.master.key.env</code> (default <code>NEORUNBASE_MASTER_KEY</code>). The master key:</p>
+<ul>
+<li>Must be <strong>at least 32 characters</strong> long.</li>
+<li>Must be <strong>identical across all Coordinators and Data Nodes</strong> in the cluster.</li>
+<li>Is the root of the envelope-encryption hierarchy. PBKDF2 with <code>neorunbase.kms.pbkdf2.iterations</code> iterations (default <code>200000</code>) derives the master encryption key, which wraps the per-key DEKs used for KMS, internal protocol, metadata, WAL, heap segments, and at-rest shard data.</li>
+<li>Is also the secret used to derive the JWT signing key for the admin HTTP server (SHA-256 of the master key); rotating the master key invalidates outstanding admin tokens.</li>
+</ul>
+<p>Losing the master key makes all encrypted on-disk state and KMS-wrapped DEKs unrecoverable. Keep it in a secret manager and rotate per your security policy.</p>
+<h2 id="common-cluster">Common Cluster</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.cluster.id</code></td>
+<td><code>neorunbase-cluster</code></td>
+<td>Logical name of this cluster. All nodes that form one cluster share the same id; it tags the cluster's ZooKeeper namespace so two clusters can share a ZK ensemble.</td>
+</tr>
+<tr>
+<td><code>neorunbase.zookeeper.server.list</code></td>
+<td><code>localhost:2181</code></td>
+<td>ZooKeeper ensemble used for leader election, node discovery, and coordination. Comma-separated <code>host:port</code> list reachable from every node.</td>
+</tr>
+<tr>
+<td><code>neorunbase.zookeeper.root.path</code></td>
+<td><code>/neorunbase</code></td>
+<td>Chroot/root znode under which all NeorunBase znodes are created. Must start with <code>/</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.zookeeper.session.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>ZooKeeper session timeout. Too low triggers spurious failovers on GC pauses; too high slows failure detection.</td>
+</tr>
+<tr>
+<td><code>neorunbase.zookeeper.connection.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Maximum time to wait when first establishing a TCP connection to a ZooKeeper server before trying another endpoint.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.zookeeper.probe.timeout.ms</code></td>
+<td><code>2000</code></td>
+<td>Admin UI Topology view: connect + read timeout when a Coordinator asks each ZooKeeper server for its status (<code>srvr</code>) and server id (<code>conf</code> — not on ZooKeeper's default 4lw whitelist; add it and restart that ZooKeeper server, or the id shows as unknown). Servers are probed in parallel; one that does not answer in time is shown as DOWN.</td>
+</tr>
+<tr>
+<td><code>neorunbase.base.data.dir</code></td>
+<td><code>./data</code></td>
+<td>Root directory for all on-disk state. Most other path properties derive from this. Must be a persistent mount in containers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coordinator-node">Coordinator Node</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.coordinator.host</code></td>
+<td><code>0.0.0.0</code></td>
+<td>Bind address for the PG-wire server and the coordinator internal NIO server. <code>0.0.0.0</code> binds all interfaces.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.pg.port</code></td>
+<td><code>5432</code></td>
+<td>TCP port for PostgreSQL wire protocol clients (psql, JDBC). The primary SQL endpoint.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.advertised.host</code></td>
+<td><code>localhost</code></td>
+<td>Hostname/IP this coordinator publishes to ZooKeeper. Must be resolvable/reachable by peers and clients even when the bind host is <code>0.0.0.0</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.worker.threads</code></td>
+<td><code>235</code></td>
+<td>NIO worker pool backing the coordinator internal server and the query scatter pool. Code default is <code>8</code> if unset.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.internal.port</code></td>
+<td><code>7100</code></td>
+<td>TCP port for coordinator-to-coordinator RPC (metadata/IAM/KMS broadcast, bootstrap fetch). Distinct from the data-node port (7000) and PG-wire port (5432).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-node">Data Node</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.datanode.host</code></td>
+<td><code>0.0.0.0</code></td>
+<td>Bind address for the data node's internal NIO server. <code>0.0.0.0</code> binds all interfaces.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.internal.port</code></td>
+<td><code>7000</code></td>
+<td>TCP port for the internal binary protocol (shard reads/writes, scatter, DDL fan-out). Not client-facing.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.advertised.host</code></td>
+<td><code>localhost</code></td>
+<td>Hostname/IP this data node publishes to ZooKeeper. Must be reachable by coordinators.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.data.dir</code></td>
+<td><code>${neorunbase.base.data.dir}/shards</code></td>
+<td>Directory (or comma-separated directories) holding this node's RocksDB shard data. Multiple entries spread shards across physical disks.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.worker.threads</code></td>
+<td><code>256</code></td>
+<td>NIO worker pool servicing inbound shard read/write/scatter work. Code default is <code>8</code> if unset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="default-settings">Default Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.default.num.shards</code></td>
+<td><code>16</code></td>
+<td>Number of shards a new table is split into when <code>CREATE TABLE</code> does not specify one. More shards = more parallelism but more metadata and fan-out.</td>
+</tr>
+<tr>
+<td><code>neorunbase.default.replication.factor</code></td>
+<td><code>2</code></td>
+<td>Physical copies kept of each shard. <code>2</code> = one primary plus one replica; the cluster needs at least this many data nodes to place a shard.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication">Authentication</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.admin.user</code></td>
+<td><code>admin</code></td>
+<td>Bootstrap superuser, seeded on first start. Used for PG-wire auth and the admin HTTP UI login.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.password</code></td>
+<td><code>admin</code></td>
+<td>Bootstrap superuser password. <strong>Change before any non-local deployment</strong> — it grants full cluster control.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logging-monitoring">Logging &amp; Monitoring</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.log.mode</code></td>
+<td><code>ASYNC_FILE</code></td>
+<td><code>ASYNC_FILE</code> (async append to rolling files under <code>log.path</code>; recommended for production), <code>RING_BUFFER</code> (in-memory ring buffer only, surfaced in the admin UI; suits ephemeral containers), or <code>NOP</code> (console only).</td>
+</tr>
+<tr>
+<td><code>neorunbase.log.path</code></td>
+<td><code>${neorunbase.base.data.dir}/logs</code></td>
+<td>Directory where rolling log files are written when <code>log.mode=ASYNC_FILE</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.log.level</code></td>
+<td><code>INFO</code></td>
+<td>Root log level for NeorunBase loggers. <code>TRACE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.log.ring.buffer.capacity</code></td>
+<td><code>1000</code></td>
+<td>Number of most-recent log lines retained in the in-memory ring buffer (used by <code>RING_BUFFER</code> and the admin UI log tail).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kms-key-management-service">KMS (Key Management Service)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.kms.enabled</code></td>
+<td><code>true</code></td>
+<td>Master switch for the built-in KMS, the root of trust for all envelope encryption. Disabling it turns off all encryption features.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kms.rocksdb.path</code></td>
+<td><code>${neorunbase.base.data.dir}/kms</code></td>
+<td>RocksDB store persisting the KMS key hierarchy (wrapped DEKs) on the leader coordinator. Must be durable and backed up.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kms.master.key.env</code></td>
+<td><code>NEORUNBASE_MASTER_KEY</code></td>
+<td>Name of the OS environment variable from which the master-key passphrase is read at startup. The same secret must be present on every node.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kms.pbkdf2.iterations</code></td>
+<td><code>200000</code></td>
+<td>PBKDF2 iteration count for deriving the master key from the passphrase. Must stay consistent so the same passphrase derives the same key.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kms.encrypt.internal.protocol</code></td>
+<td><code>true</code></td>
+<td>Encrypt the coordinator-to-data-node internal NIO payloads with a KMS key. Only effective when <code>kms.enabled=true</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kms.internal.protocol.key.id</code></td>
+<td><code>internal-protocol</code></td>
+<td>Logical KMS key id used to encrypt internal-protocol messages.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="admin-http-server">Admin HTTP Server</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.admin.http.port</code></td>
+<td><code>8080</code></td>
+<td>TCP port for the admin HTTP server (management REST API + static admin UI). Non-leaders proxy leader-only calls to the leader over this port.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.ui.static.path</code></td>
+<td><code>./admin-ui</code></td>
+<td>Filesystem path to the built React admin-ui assets served as static files.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.list.page.default.limit</code></td>
+<td><code>50</code></td>
+<td>Admin API list endpoints (tables, shard distribution by table, IAM users / groups / policies, STS sessions, KMS keys, Iceberg tables, backup history, backup snapshots): page size when a request asks for a page (<code>offset</code> or <code>q</code>) without <code>limit</code>. A request with none of <code>offset</code>, <code>limit</code>, <code>q</code> still gets the whole list in the pre-1.1.0 shape.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.list.page.max.limit</code></td>
+<td><code>500</code></td>
+<td>Largest page size those endpoints serve; a larger <code>limit</code> is brought down to this value. The response's <code>limit</code> field carries the value actually used.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.worker.threads</code></td>
+<td><code>256</code></td>
+<td>Thread pool executing admin HTTP requests. Code default is <code>4</code> if unset.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.jwt.expiry.ms</code></td>
+<td><code>86400000</code></td>
+<td>Lifetime of an issued admin UI JWT (24h). Tokens are signed with SHA-256 of the master key, so rotating it invalidates outstanding tokens.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.http.max.content.length</code></td>
+<td><code>10485760</code></td>
+<td>Maximum accepted admin HTTP request body size (10 MiB).</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.shutdown.timeout.seconds</code></td>
+<td><code>5</code></td>
+<td>Grace period the admin HTTP server waits for in-flight requests on shutdown before forcing termination.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.http.proxy.connect.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Connect timeout for HTTP proxy calls between admin servers (e.g. leader-only endpoints forwarded from non-leaders).</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.http.proxy.read.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Read timeout for the same proxy calls. Increase for large log-tail responses or slow links.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.http.proxy.long.read.timeout.ms</code></td>
+<td><code>900000</code></td>
+<td>Read timeout when a follower forwards a long-running leader operation that answers only when done — <strong>Backup now</strong> and staging a restore.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metrics-collection">Metrics Collection</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.metrics.collector.interval.ms</code></td>
+<td><code>15000</code></td>
+<td>Period between metrics-collection sweeps. The leader polls every node this often.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.collector.initial.delay.ms</code></td>
+<td><code>10000</code></td>
+<td>Delay after startup before the first metrics sweep, giving nodes time to register.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.retention.days</code></td>
+<td><code>7</code></td>
+<td>Days of historical metric samples to keep before the retention-cleanup task deletes them.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.rocksdb.path</code></td>
+<td><code>${neorunbase.base.data.dir}/metrics</code></td>
+<td>RocksDB store holding the metrics time series.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.collector.connect.timeout.ms</code></td>
+<td><code>3000</code></td>
+<td>TCP connect timeout when the collector opens an HTTP connection to scrape a node.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.collector.read.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Read/response timeout for each metrics-scrape HTTP call.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.retention.cleanup.initial.delay.minutes</code></td>
+<td><code>60</code></td>
+<td>Delay after startup before the first metrics-retention cleanup run.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metrics.retention.cleanup.interval.minutes</code></td>
+<td><code>360</code></td>
+<td>Period between metrics-retention cleanup runs (every 6h).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metadata-store-coordinator">Metadata Store (Coordinator)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.metadata.rocksdb.path</code></td>
+<td><code>${neorunbase.base.data.dir}/metadata</code></td>
+<td>Leader coordinator's encrypted metadata store. Holds the authoritative catalog (schemas + shard placement). Must be durable.</td>
+</tr>
+<tr>
+<td><code>neorunbase.metadata.kms.key.id</code></td>
+<td><code>metadata-encryption</code></td>
+<td>Logical KMS key id used to envelope-encrypt the metadata store at rest.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-at-rest-encryption">Data At-Rest Encryption</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.data.encryption.enabled</code></td>
+<td><code>true</code></td>
+<td>Encrypt RocksDB shard data at rest. Each shard gets its own DEK wrapped by the KMS key below. Requires <code>kms.enabled=true</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.data.encryption.kms.key.id</code></td>
+<td><code>data-encryption</code></td>
+<td>Logical KMS key id that wraps the per-shard DEKs for data-at-rest encryption.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="protocol-compression">Protocol Compression</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.protocol.compression.enabled</code></td>
+<td><code>true</code></td>
+<td>Snappy-compress internal-protocol payloads before sending over the NIO wire. Usually a win for large scatter/result payloads.</td>
+</tr>
+<tr>
+<td><code>neorunbase.protocol.compression.min.bytes</code></td>
+<td><code>256</code></td>
+<td>Payloads smaller than this are sent uncompressed even when compression is enabled. Only applies when compression is enabled.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="iceberg-catalog-integration">Iceberg Catalog Integration</h2>
+<p>NeorunBase can synchronize tables to an Apache Polaris Iceberg REST catalog. See <a href="../../features/iceberg-integration/">Iceberg Integration</a> for the full feature description.</p>
+<p>For the low-latency <strong>serving</strong> path — the automatic primary-key point/range index, its
+persistence, the <code>neorunbase.iceberg.index.patterns</code> auto-index scope, and the
+<code>neorunbase.iceberg.pk.index.*</code> / <code>read.cache.*</code> / <code>data.cache.*</code> / <code>plan.cache.*</code> tuning
+knobs — see <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBase)</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Catalog backend support</p>
+<p><code>neorunbase.iceberg.catalog.type</code> accepts only <strong><code>none</code></strong> (disabled) or <strong><code>polaris</code></strong>. The <code>neorunbase.iceberg.polaris.*</code> fields below configure the startup <strong>default catalog</strong>; additional catalogs are created with <code>CREATE CATALOG</code> / the admin UI <strong>Catalogs</strong> page (persisted in the metadata store and snapshot-replicated). See <a href="../../features/catalogs/">Catalogs</a>. The generic <code>neorunbase.iceberg.catalog.rest.*</code> security/OAuth keys are <strong>legacy and ignored</strong> under the polaris path; the admin UI hides them. Other Iceberg-REST flavors are intentionally not supported.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iceberg.catalog.type</code></td>
+<td><code>none</code></td>
+<td>Catalog backend selector. <code>none</code> disables all Iceberg integration; <code>polaris</code> enables the Apache Polaris REST-catalog bootstrap.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.uri</code></td>
+<td>(empty)</td>
+<td>Polaris REST catalog base URI (the <code>/api/catalog</code> path), e.g. <code>http://shannon-polaris:8181/api/catalog</code>. Seeds the startup default catalog.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.oauth.token.endpoint</code></td>
+<td>(empty)</td>
+<td>Polaris OAuth2 token endpoint for the client-credentials grant (often the catalog URI plus <code>/v1/oauth/tokens</code>). Blank lets the client derive it.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.catalog.name</code></td>
+<td>(empty)</td>
+<td>Polaris catalog name. Sent as the Iceberg <code>prefix</code> / warehouse query param so Polaris resolves the target catalog by name (not a storage path).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.client.id</code></td>
+<td>(empty)</td>
+<td>OAuth2 <code>client_credentials</code> principal id (the Polaris client id). Credential.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.client.secret</code></td>
+<td>(empty)</td>
+<td>OAuth2 <code>client_credentials</code> secret for the principal above. Credential.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.realm</code></td>
+<td><code>POLARIS</code></td>
+<td>Value of the <code>Polaris-Realm</code> HTTP header sent on every catalog request (selects the Polaris realm/tenant).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.polaris.scope</code></td>
+<td><code>PRINCIPAL_ROLE:ALL</code></td>
+<td>OAuth2 scope requested on the token call. For full catalog access Polaris uses the principal-role wildcard.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.oauth2.token.refresh.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether the catalog session renews its OAuth2 token before it expires. Off means the session dies with its first token.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.oauth2.token.exchange.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether renewal uses an RFC 8693 <strong>token exchange</strong>; <code>false</code> falls back to <code>client_credentials</code>. Polaris accepts either — turn it off only for an identity provider that does not implement exchange.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.uri</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> Generic REST catalog base URI.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.security</code></td>
+<td><code>NONE</code></td>
+<td><em>(legacy, ignored under polaris)</em> REST catalog auth mode: <code>NONE</code> or <code>OAUTH2</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.token-endpoint</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> OAuth2 token endpoint for client-credentials flow.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.client-id</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> OAuth2 client id.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.client-secret</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> OAuth2 client secret.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.token</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> Static bearer token alternative to OAuth2.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.extra.properties</code></td>
+<td>(empty)</td>
+<td><em>(legacy, ignored under polaris)</em> Free-form extra REST-catalog properties (comma-separated <code>key=val</code>).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.catalog.rest.warehouse</code></td>
+<td><code>s3://warehouse</code></td>
+<td>Iceberg warehouse identifier. For a Polaris catalog this is the catalog name (e.g. <code>quickstart_catalog</code>); for an S3-path warehouse it is an <code>s3://</code> URI.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.endpoint</code></td>
+<td><code>http://localhost:9000</code></td>
+<td>S3 (or S3-compatible) endpoint used by Iceberg FileIO for Parquet/manifests.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.access.key</code></td>
+<td><code>admin</code></td>
+<td>S3 access key id for Iceberg object storage (credential).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.secret.key</code></td>
+<td><code>admin123</code></td>
+<td>S3 secret access key for Iceberg object storage (credential).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.region</code></td>
+<td><code>us-east-1</code></td>
+<td>AWS region string sent with S3 requests. Any value the gateway accepts works for S3-compatible stores.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.path.style.access</code></td>
+<td><code>true</code></td>
+<td>Use path-style S3 addressing. Required for MinIO/ShannonStore and most S3-compatible gateways.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.sse.type</code></td>
+<td><code>none</code></td>
+<td>Server-side encryption for Parquet files written by the Iceberg sink: <code>none</code>, <code>s3</code> (SSE-S3, AES-256), or <code>kms</code> (SSE-KMS).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.sse.key</code></td>
+<td>(empty)</td>
+<td>KMS key id/ARN when <code>sse.type=kms</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.interval.ms</code></td>
+<td><code>60000</code></td>
+<td>Period between CDC-sync passes that push changed rows into Iceberg tables. <code>0</code> disables the periodic loop (manual sync still works).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.thread.pool.size</code></td>
+<td><code>4</code></td>
+<td>Threads used to sync multiple tables in parallel during one sync pass.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.auto.start</code></td>
+<td><code>false</code></td>
+<td>Whether the periodic CDC-sync loop starts automatically at boot. When <code>false</code>, sync must be started explicitly (e.g. from the admin UI).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.table.filters</code></td>
+<td>(empty)</td>
+<td>Comma-separated table filters (<code>*</code> wildcard supported). Empty = sync all dirty tables.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.changelog.batch.size</code></td>
+<td><code>500</code></td>
+<td>Batch size for reading changed PKs from the changelog during incremental sync.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.task.timeout.ms</code></td>
+<td><code>300000</code></td>
+<td>Per-table sync task timeout.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.scheduler.shutdown.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>How long shutdown waits for the sync scheduler to stop. The scheduler only has to notice it was shut down, so this is short.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.sync.worker.shutdown.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>How long shutdown waits for the sync worker pool to drain. A worker may still be finishing a table's Iceberg commit, so it gets the longer grace period. Raise both where commits are slow enough that a restart regularly abandons one mid-flight.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.default.namespace</code></td>
+<td><code>lakebase</code></td>
+<td>Default Iceberg namespace, auto-created on catalog init.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.parquet.compression.codec</code></td>
+<td><code>snappy</code></td>
+<td>Parquet codec used by NeorunBase's own Iceberg writers (data + delete files): <code>snappy</code>, <code>gzip</code>, <code>zstd</code>, <code>lz4</code>, <code>none</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.cdc.partition.buckets</code></td>
+<td><code>8</code></td>
+<td>Number of hidden partitions on CDC-synced tables, which are partitioned by <code>bucket(&lt;primary key&gt;, N)</code>. More buckets scope each equality delete to a smaller slice of the table; fewer keep one sync commit from fanning out into many small files. <code>1</code> is a single partition.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.parquet.read.prefetch.threshold.bytes</code></td>
+<td><code>67108864</code></td>
+<td>Iceberg-data Parquet read pre-fetch threshold (64 MiB). Files at or below this size are pulled in a single GET to avoid per-chunk seeks.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.load.batch.size</code></td>
+<td><code>1000</code></td>
+<td>Bulk-load batch size used when caching an external Iceberg table into LakeBase. Larger batches amortize per-INSERT overhead at the cost of memory.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="iceberg-write-audit-publish-wap">Iceberg Write-Audit-Publish (WAP)</h3>
+<p>WAP stages every Iceberg write (CTAS, MERGE INTO, CDC sync) on a non-<code>main</code> branch so it can be audited in isolation and then published to <code>main</code>. See <a href="../../features/iceberg-integration/">Iceberg Integration</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iceberg.wap.branch</code></td>
+<td>(empty)</td>
+<td>Cluster-wide default WAP target branch for all Iceberg writes. Empty or <code>main</code> writes straight to <code>main</code> (WAP off, the default). A non-<code>main</code> value lands every write on that branch. Precedence (most specific first): <code>-Dneorunbase.iceberg.wap.branch.&lt;namespace&gt;.&lt;table&gt;</code> → <code>-Dneorunbase.iceberg.wap.branch.&lt;table&gt;</code> → <code>CREATE CATALOG ... WITH ('wap.branch'='&lt;branch&gt;')</code> → this value. Publish a staged branch via <code>POST /admin/api/iceberg/wap/publish</code> or <code>POST /admin/api/iceberg/wap/cherrypick</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="iceberg-serving-lakebase-read-path-pk-index-tuning">Iceberg Serving (LakeBase) Read Path &amp; PK Index Tuning</h3>
+<p>NeorunBase serves Iceberg tables as a low-latency LakeBase: a <code>WHERE</code> on the table's primary key (<code>=</code> / <code>IN</code> / <code>BETWEEN</code> / <code>&lt;,&lt;=,&gt;,&gt;=</code>) is answered by an in-memory, per-snapshot pk → (file, row) index instead of a multi-file scan. These knobs tune that path; all have safe defaults. Override only to trade memory/freshness for QPS. See <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBase)</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iceberg.index.patterns</code></td>
+<td>(empty)</td>
+<td>Auto-index table scope for the DEFAULT catalog: CSV of <code>&lt;namespace&gt;.&lt;tableGlob&gt;</code> patterns (<code>*</code> = any run, <code>?</code> = one char), e.g. <code>sales.*, users.tuser*</code>. <strong>Blank = opt-in OFF</strong> (nothing auto-indexed). Named catalogs set their own via <code>CREATE/ALTER CATALOG WITH ('index.patterns'=...)</code> or the Admin UI. Manually declared <code>CREATE INDEX</code> secondary indexes are honored regardless of this setting.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.pk.index.enabled</code></td>
+<td><code>true</code></td>
+<td>Enable the PK point/range index (the serving fast path).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.pk.index.persist</code></td>
+<td><code>true</code></td>
+<td>Persist the PK index to a local RocksDB under <code>&lt;base.data.dir&gt;/iceberg-pk-index</code> so a coordinator restart restores it from disk instead of re-reading every data file from S3.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.rebuild.background</code></td>
+<td><code>true</code></td>
+<td>How lookups behave while an index (PK or declared secondary) catches up with a <strong>compaction</strong> — a range of only "replace" snapshots, where the rows are unchanged and merely moved to other files. <code>true</code>: lookups keep being answered from the previous index (its files stay on storage until the old snapshot is expired) and the new index is swapped in when ready. <code>false</code>: lookups wait for the new index. Appends, overwrites and deletes always wait, so a write is never answered from an older index.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.threads</code></td>
+<td><code>2</code></td>
+<td>Threads that run those background index builds, shared by all tables of a coordinator. Each build additionally reads its files in parallel on the scan pool.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.index.build.warm.cache</code></td>
+<td><code>true</code></td>
+<td>What an index build reads from each data file. <code>true</code>: when the files to read fit in the data cache (<code>neorunbase.iceberg.data.cache.rows</code>), read their full rows and leave them there, so the first lookup into a new file is a memory hit; when they do not fit, read only the indexed column. <code>false</code>: always read only the indexed column, and let a file's rows be read by the first lookup that lands in it.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.read.cache.ttl.ms</code></td>
+<td><code>30000</code></td>
+<td>Serving metadata cache TTL: how long a loaded table snapshot is reused before an async, single-flight refresh. A local write commit evicts it eagerly, so this only bounds freshness for changes made by other engines. Higher = fewer REST/Polaris round trips.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.scan.threads</code></td>
+<td><code>16</code></td>
+<td>Parallel scan pool size for delete-bearing (serving/upsert) table reads. Per-file work is S3-latency bound, so this over-subscribes cores.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.data.cache.rows</code></td>
+<td><code>2000000</code></td>
+<td>Max total rows cached across all Iceberg data files (the in-memory data-block cache; LRU by total rows). <code>0</code> disables.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.eqdelete.cache.files</code></td>
+<td><code>1024</code></td>
+<td>Max number of equality-delete files whose keys are cached (LRU).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.plan.cache.enabled</code></td>
+<td><code>true</code></td>
+<td>Cache the per-snapshot file plan and do in-memory min/max pruning (no manifest S3 read per query).</td>
+</tr>
+<tr>
+<td><code>neorunbase.plan.cache.size</code></td>
+<td><code>2000</code></td>
+<td>Coordinator SQL plan cache size (entries) — caches parsed non-aggregation <code>SELECT</code> plans (the serving hot path). <code>0</code> disables.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s3-backup">S3 Backup</h2>
+<p>Scheduled cluster backup to S3-compatible storage. See <a href="../../features/backup-restore/">Backup &amp; Restore</a> for the full feature description.</p>
+<div class="admonition note">
+<p class="admonition-title">Runtime values live in the admin UI</p>
+<p>Most operators set the runtime backup values (enabled, endpoint, bucket, keys, retention) from the admin UI; those are persisted (encrypted) in the metadata store and override anything in this file. The properties below only control the <em>internals</em> of the backup loop.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.backup.tick.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>How often the backup ticker wakes up to evaluate interval, leadership, and enabled state.</td>
+</tr>
+<tr>
+<td><code>neorunbase.backup.history.cap</code></td>
+<td><code>200</code></td>
+<td>Cap on the in-memory recent-history list returned by the admin UI. The S3-side history index is independent and trimmed only by retention days.</td>
+</tr>
+<tr>
+<td><code>neorunbase.backup.rpc.timeout.ms</code></td>
+<td><code>1800000</code></td>
+<td>Per-node fan-out timeout for <code>BACKUP_RUN_REQ</code> / <code>BACKUP_RESTORE_REQ</code> (30 min).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kafka-consumer">Kafka Consumer</h2>
+<p>NeorunBase can ingest JSON messages directly from Kafka into target tables. See <a href="../../features/kafka-integration/">Kafka Integration</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.kafka.consumer.enabled</code></td>
+<td><code>false</code></td>
+<td>Master switch for the built-in Kafka ingestion consumers.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kafka.consumer.groups</code></td>
+<td>(empty)</td>
+<td>Comma-separated list of consumer-group names to start. Each expands to a per-group block (below). Empty = no consumers even if enabled.</td>
+</tr>
+<tr>
+<td><code>neorunbase.kafka.consumer.leader.rpc.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>RPC timeout for the data-node consumer when it forwards a batch INSERT/DDL to the leader coordinator. Sits above the default selector latency budget because one batch can scatter to many shards.</td>
+</tr>
+</tbody>
+</table>
+<p>For each group <code>&lt;name&gt;</code> listed in <code>neorunbase.kafka.consumer.groups</code>, configure a per-group block. The defaults shown are what the loader falls back to if a key is omitted:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.brokers</span><span class="o">=</span><span class="s">localhost:9092</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.topics</span><span class="o">=</span><span class="s">topic1,topic2</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.group-id</span><span class="o">=</span><span class="s">neorunbase-&lt;name&gt;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.target-table</span><span class="o">=</span><span class="s">my_table</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.id-columns</span><span class="o">=</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.num-shards</span><span class="o">=</span><span class="s">2</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.format</span><span class="o">=</span><span class="s">json</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.batch-size</span><span class="o">=</span><span class="s">100</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.poll-timeout-ms</span><span class="o">=</span><span class="s">1000</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.auto-offset-reset</span><span class="o">=</span><span class="s">latest</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.extra.properties</span><span class="o">=</span><span class="s">max.poll.records=500</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="na">neorunbase.kafka.consumer.group.&lt;name&gt;.max-consumers</span><span class="o">=</span><span class="s">3</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Per-group key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.brokers</code></td>
+<td><code>localhost:9092</code></td>
+<td>Kafka bootstrap servers.</td>
+</tr>
+<tr>
+<td><code>.topics</code></td>
+<td>(empty)</td>
+<td>Comma-separated topics to consume.</td>
+</tr>
+<tr>
+<td><code>.group-id</code></td>
+<td><code>neorunbase-&lt;name&gt;</code></td>
+<td>Kafka consumer <code>group.id</code>.</td>
+</tr>
+<tr>
+<td><code>.target-table</code></td>
+<td>(empty)</td>
+<td>NeorunBase table to ingest into.</td>
+</tr>
+<tr>
+<td><code>.id-columns</code></td>
+<td>(empty)</td>
+<td>Primary-key / upsert columns.</td>
+</tr>
+<tr>
+<td><code>.num-shards</code></td>
+<td><code>2</code></td>
+<td>Shards if the target table is auto-created.</td>
+</tr>
+<tr>
+<td><code>.format</code></td>
+<td><code>json</code></td>
+<td>Record format.</td>
+</tr>
+<tr>
+<td><code>.batch-size</code></td>
+<td><code>100</code></td>
+<td>Records buffered per INSERT batch.</td>
+</tr>
+<tr>
+<td><code>.poll-timeout-ms</code></td>
+<td><code>1000</code></td>
+<td><code>KafkaConsumer.poll</code> timeout.</td>
+</tr>
+<tr>
+<td><code>.auto-offset-reset</code></td>
+<td><code>latest</code></td>
+<td><code>earliest</code> or <code>latest</code>.</td>
+</tr>
+<tr>
+<td><code>.extra.properties</code></td>
+<td>(empty)</td>
+<td>Raw <code>KafkaConsumer</code> props as <code>k=v,k=v</code>.</td>
+</tr>
+<tr>
+<td><code>.max-consumers</code></td>
+<td><code>3</code></td>
+<td>Max parallel consumer threads.</td>
+</tr>
+</tbody>
+</table>
+<p>The leader Coordinator distributes consumer groups round-robin across the Data Nodes; each Data Node hosts the consumer worker for the groups assigned to it.</p>
+<h2 id="iam-identity-access-management">IAM (Identity &amp; Access Management)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iam.rocksdb.path</code></td>
+<td><code>${neorunbase.base.data.dir}/iam</code></td>
+<td>RocksDB store for IAM state (users, roles, grants, policies, STS temp credentials). Owned by the leader, replicated to peers. Must be durable.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.kms.key.id</code></td>
+<td><code>iam-encryption</code></td>
+<td>Logical KMS key id used to envelope-encrypt the IAM RocksDB store at rest (users, password hashes, access keys, policies, STS credentials). A plaintext IAM DB from an older build is auto-migrated on first save. Changing it after data exists makes the existing IAM store unreadable — set it once at provisioning time.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.sts.cleanup.interval.hours</code></td>
+<td><code>1</code></td>
+<td>How often to sweep expired STS temporary credentials from the AuthManager keystore.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="iam-authority-mode-federation-with-ontul">IAM Authority Mode &amp; Federation with ontul</h3>
+<p>By default NeorunBase IAM is self-authoritative. It can instead <strong>federate</strong> with an external <strong>ontul</strong> IAM authority: NeorunBase pulls the IAM graph (users, groups, policies) from ontul's admin REST API, and the local IAM becomes read-only. Use federated mode when external apps connect directly to NeorunBase (pg-wire / JDBC) but access policies are governed centrally in ontul. The mode is also toggleable at runtime from the Admin UI (IAM page).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.iam.mode</code></td>
+<td><code>standalone</code></td>
+<td><code>standalone</code> — NeorunBase IAM is self-authoritative (users/groups/policies created and edited here). <code>federated</code> — ontul IAM is the authority; NeorunBase pulls the IAM graph from ontul and the local IAM becomes read-only (admin writes are rejected; the federation sync is the only writer).</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.ontul.url</code></td>
+<td>(empty)</td>
+<td>ontul admin base URL the federation sync pulls from, e.g. <code>http://ontul-master:8080</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.ontul.token</code></td>
+<td>(empty)</td>
+<td>ontul credential used for the pull — a long-lived ontul user token (<code>Authorization: Token</code>) or an ontul JWT (<code>Authorization: Bearer</code>, auto-detected). The principal should be an ontul "IAM reader" service role. Credential.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.sync.interval.ms</code></td>
+<td><code>60000</code></td>
+<td>How often to pull the IAM graph from ontul in federated mode.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.ontul.jwt.key</code></td>
+<td>(empty)</td>
+<td>Shared HMAC key for validating ontul-issued JWTs locally (federated SSO): an external app may present an ontul JWT in the pg-wire password field, and NeorunBase verifies it with this key (= ontul's master key, <code>ONTUL_MASTER_KEY</code>) without a per-connection round trip to ontul. Blank disables ontul-token SSO.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.catalog.alias</code></td>
+<td>(empty)</td>
+<td>Catalog identity map for federation: CSV of <code>ontulCatalog=neorunbaseCatalog</code> (e.g. <code>sales_cat=ice</code>). Needed only when ontul and NeorunBase register the same physical catalog under different logical names — it rewrites the catalog segment of synced policy resources. Blank = names already match (the usual case).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="admin-recovery-socket">Admin Recovery Socket</h3>
+<p>The out-of-band channel that lets an operator reset the <code>admin</code> password on a running coordinator when nobody can log in. It is a <strong>Unix domain socket only</strong> — no HTTP endpoint, no network surface. The socket file's OS permission (mode <code>600</code>) is the entire authentication: any process that can open it already shares the coordinator process's filesystem identity. See <a href="../../features/admin-password-recovery/">Admin Password Recovery</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.admin.socket.enabled</code></td>
+<td><code>true</code></td>
+<td>Expose the recovery socket. Set <code>false</code> to remove that recovery path entirely — after which a forgotten admin password can only be fixed by a restart with a re-seeded account.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.socket.path</code></td>
+<td><code>${neorunbase.base.data.dir}/admin.sock</code></td>
+<td>Filesystem path of the socket. Must sit on a local filesystem that supports Unix domain sockets (not NFS or another networked mount). Recreated on every coordinator start.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.socket.marker.file</code></td>
+<td><code>coordinator.socket</code></td>
+<td>File under <code>&lt;neorunbase.home&gt;/bin/</code> into which the coordinator writes the socket path it <em>actually</em> bound to. <code>neorunbase-cli.sh</code> prefers this over re-deriving the path from the properties file, because <code>neorunbase.base.data.dir</code> can be overridden with <code>-D</code> at launch or edited after startup. Removed on shutdown.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.audit.dir</code></td>
+<td><code>${neorunbase.base.data.dir}/iam-audit</code></td>
+<td>Directory holding the append-only audit log of admin-socket operations (who reset which password, and when).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication-password-storage">Authentication — Password Storage</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.auth.password.hash.iterations</code></td>
+<td><code>600000</code></td>
+<td>PBKDF2-HMAC-SHA256 iterations used when a password is written. The count travels with each stored hash, so raising this does <strong>not</strong> invalidate existing passwords — they are rewritten at the new cost on their owner's next successful login. Values written under the previous unsalted SHA-256 still verify and are upgraded the same way, so nobody is locked out.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="single-sign-on-oidc-saml-ldap">Single Sign-On (OIDC / SAML / LDAP)</h2>
+<p>Every setting below can also be managed from the <strong>admin console under Single
+Sign-On</strong>, which stores it on the cluster and replicates it to every coordinator
+— no file edits and no restart. The properties file is read for anything left
+unset. See <a href="../../features/sso/">Single Sign-On</a> for how the two surfaces differ.</p>
+<h3 id="identity-mapping-all-three-providers">Identity mapping (all three providers)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.sso.group.mappings</code></td>
+<td>(empty)</td>
+<td><code>idpGroup:localGroup</code> pairs, comma-separated. Empty means provider group names are used as they are. <strong>Once set the mapping is exhaustive</strong> — a group not named here is dropped, so creating a group at the provider cannot grant access on this cluster by itself.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.allow.unmapped.groups</code></td>
+<td><code>false</code></td>
+<td>Whether an identity whose groups all map to nothing may still sign in. Off deliberately: such a session has no policies and is denied every action, so admitting it produces a user who is connected and can do nothing.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.federated.session.seconds</code></td>
+<td><code>3600</code></td>
+<td>Lifetime of a federated session. This bounds how long access outlives a revocation at the identity provider, which the cluster is not told about; shorter is safer.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="openid-connect">OpenID Connect</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.sso.oidc.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the OIDC provider.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.issuer</code></td>
+<td>(empty)</td>
+<td>Issuer URL. Endpoints and the signing key set are read from its discovery document, so they are not configured individually.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.client.id</code></td>
+<td>(empty)</td>
+<td>Client id registered at the provider.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.client.secret</code></td>
+<td>(empty)</td>
+<td>Client secret. Credential.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.redirect.uri</code></td>
+<td><code>http://localhost:8080/admin/auth/sso/oidc/callback</code></td>
+<td>Must match the redirect URI registered at the provider exactly, and must be the address browsers reach — the load balancer's, not a node's.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.scopes</code></td>
+<td><code>openid profile email</code></td>
+<td>Scopes requested. Deliberately excludes <code>groups</code>: it is not a standard scope, and a provider that does not define it rejects the whole authorization request with <code>invalid_scope</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.username.claim</code></td>
+<td><code>preferred_username</code></td>
+<td>Claim holding the login name.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.groups.claim</code></td>
+<td><code>groups</code></td>
+<td>Claim holding group membership. The provider must be configured to include it.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.oidc.audience</code></td>
+<td>(empty)</td>
+<td>Expected audience. Empty falls back to the client id. A token issued for another application is refused even though it is genuine and correctly signed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="saml-20">SAML 2.0</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.sso.saml.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the SAML provider.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.idp.entity.id</code></td>
+<td>(empty)</td>
+<td>Identity provider entity ID. Read automatically when IdP metadata is imported from the console.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.idp.sso.url</code></td>
+<td>(empty)</td>
+<td>IdP single sign-on URL.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.idp.certificate</code></td>
+<td>(empty)</td>
+<td>Base64 IdP signing certificate. Assertion signatures are verified against it.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.sp.entity.id</code></td>
+<td><code>neorunbase</code></td>
+<td>This cluster's entity ID, as it appears in the SP metadata the IdP imports.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.sp.acs.url</code></td>
+<td><code>http://localhost:8080/admin/auth/sso/saml/acs</code></td>
+<td>Assertion consumer URL. As with the OIDC redirect, this must be the address browsers reach.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.nameid.format</code></td>
+<td>(empty)</td>
+<td>Requested NameID format. Empty omits the request entirely and lets the provider issue what it is configured for — naming one breaks more integrations than it fixes.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.sign.requests</code></td>
+<td><code>false</code></td>
+<td>Sign authentication requests. Requires an SP keypair, generated from the console; re-import the SP metadata at the provider afterwards so it picks up the certificate.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.username.attribute</code></td>
+<td><code>uid</code></td>
+<td>Assertion attribute holding the login name.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.saml.groups.attribute</code></td>
+<td><code>groups</code></td>
+<td>Assertion attribute holding group membership.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ldap-active-directory">LDAP / Active Directory</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.sso.ldap.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the directory provider.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.url</code></td>
+<td><code>ldap://ldap.example.com:389</code></td>
+<td>Directory URL. Use <code>ldaps://</code> or enable StartTLS — otherwise the bind password crosses the network in the clear.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.bind.dn</code></td>
+<td>(empty)</td>
+<td>Service account that searches for user entries.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.bind.password</code></td>
+<td>(empty)</td>
+<td>Service account password. Credential.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.user.base.dn</code></td>
+<td>(empty)</td>
+<td>Subtree searched for user entries.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.user.filter</code></td>
+<td><code>(uid={0})</code></td>
+<td>Filter locating the user; <code>{0}</code> is the login name, escaped per RFC 4515 before substitution. Active Directory usually wants <code>(sAMAccountName={0})</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.group.base.dn</code></td>
+<td>(empty)</td>
+<td>Subtree searched for groups.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.group.filter</code></td>
+<td><code>(member={0})</code></td>
+<td>Filter locating groups containing the user; <code>{0}</code> is the user's DN. Membership is read both from this search <strong>and</strong> from the user's <code>memberOf</code>, because directories disagree about which side records it.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.group.name.attribute</code></td>
+<td><code>cn</code></td>
+<td>Attribute holding the group name.</td>
+</tr>
+<tr>
+<td><code>neorunbase.sso.ldap.starttls</code></td>
+<td><code>false</code></td>
+<td>Upgrade a plain <code>ldap://</code> connection with StartTLS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="write-ahead-log-wal-encryption">Write-Ahead Log (WAL) &amp; Encryption</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.wal.encryption.enabled</code></td>
+<td><code>true</code></td>
+<td>Envelope-encrypt WAL segments (per-segment DEK wrapped by the KMS key below). Requires <code>kms.enabled=true</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.wal.encryption.kms.key.id</code></td>
+<td><code>wal-encryption</code></td>
+<td>Logical KMS key id that wraps the per-segment WAL DEKs.</td>
+</tr>
+<tr>
+<td><code>neorunbase.wal.directory</code></td>
+<td><code>${neorunbase.base.data.dir}/wal</code></td>
+<td>Base WAL directory; per-shard subdirectories are created automatically. Must be durable.</td>
+</tr>
+<tr>
+<td><code>neorunbase.wal.segment.size</code></td>
+<td><code>67108864</code></td>
+<td>Maximum size a WAL segment grows to before rotation (64 MiB).</td>
+</tr>
+<tr>
+<td><code>neorunbase.wal.sync.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>How often buffered WAL writes are fsync'd to disk. Smaller = stronger durability, more IO.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="row-data-storage-mode">Row-Data Storage Mode</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.storage.row.data.mode</code></td>
+<td><code>heap</code></td>
+<td><code>heap</code> (default — values appended to <code>{shardDir}/heap/seg-*.nrheap</code>, RocksDB holds only a 16-byte pointer per row) or <code>rocksdb</code> (legacy rollback escape hatch; values live inside RocksDB). Indexes, changelog, and system column families always stay in RocksDB.</td>
+</tr>
+<tr>
+<td><code>neorunbase.heap.segment.size</code></td>
+<td><code>67108864</code></td>
+<td>Maximum size a heap row-data segment grows to before rotation (64 MiB). Only relevant when <code>storage.row.data.mode=heap</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.heap.encryption.kms.key.id</code></td>
+<td><code>heap-encryption</code></td>
+<td>Logical KMS key id that wraps the per-segment DEKs for heap row-data files.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bitrot-scrubber">Bitrot Scrubber</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.scrubber.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the periodic background scrubber that walks closed heap segments and verifies every record's AES-GCM auth tag. When disabled, bitrot is still detected on read but no proactive scan runs.</td>
+</tr>
+<tr>
+<td><code>neorunbase.scrubber.interval.minutes</code></td>
+<td><code>360</code></td>
+<td>Minutes between automatic scrub passes (6h).</td>
+</tr>
+<tr>
+<td><code>neorunbase.scrubber.throttle.bytes.per.sec</code></td>
+<td><code>52428800</code></td>
+<td>Maximum disk throughput the scrubber may consume (50 MB/s). The scan paces itself to stay under this rate.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="internal-protocol-tuning">Internal Protocol Tuning</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.nio.read.buffer.size</code></td>
+<td><code>65536</code></td>
+<td>Per-connection read buffer allocated by the internal NIO servers (64 KiB). Larger buffers reduce read syscalls at the cost of memory per channel.</td>
+</tr>
+<tr>
+<td><code>neorunbase.nio.selector.timeout.ms</code></td>
+<td><code>1000</code></td>
+<td><code>Selector.select()</code> poll timeout in the internal NIO event loops. Lower = snappier wakeups, slightly more CPU spin.</td>
+</tr>
+<tr>
+<td><code>neorunbase.internal.rpc.timeout.ms</code></td>
+<td><code>120000</code></td>
+<td>Internal RPC request timeout (2 min). Iceberg scan / DDL-forwarding paths floor this at <code>300000</code> (5 min) regardless of this value.</td>
+</tr>
+<tr>
+<td><code>neorunbase.protocol.internal.default.rpc.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Request timeout for internal RPC callers that give no timeout of their own.</td>
+</tr>
+<tr>
+<td><code>neorunbase.protocol.internal.connect.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Connect timeout of the node-to-node client. Before 1.1.0 this was honoured only as a <code>-D</code> system property; a value in <code>neorunbase.properties</code> now applies.</td>
+</tr>
+<tr>
+<td><code>neorunbase.protocol.internal.write.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Per-write timeout of the node-to-node client. Same note as the connect timeout.</td>
+</tr>
+<tr>
+<td><code>neorunbase.query.shard.copy.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Timeout of the <code>SHARD_COPY</code> request sent to the source data node when a statement moves a shard.</td>
+</tr>
+<tr>
+<td><code>neorunbase.query.create.index.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Timeout of <code>CREATE INDEX</code> on each data node. The node builds the index over its existing rows before it answers, so a large table needs a larger value.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.datanode.status.rpc.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Timeout of the status probes the admin API sends to every data node (ANN index status, Kafka consumer status and control, shard info).</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.datanode.control.rpc.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Timeout of the ANN index control operations the admin API sends to each data node.</td>
+</tr>
+<tr>
+<td><code>neorunbase.changelog.read.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Timeout for reading a shard change log from a data node (Iceberg incremental sync).</td>
+</tr>
+<tr>
+<td><code>neorunbase.changelog.clear.rpc.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Timeout for clearing a shard change log after a sync committed.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.leader.rpc.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Timeout of the requests a data node sends to the leader coordinator (forwarded DDL, shipped WAL records).</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.wal.ship.no.leader.backoff.ms</code></td>
+<td><code>1000</code></td>
+<td>How long the data node WAL shipper waits before looking again when no leader coordinator is visible.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.wal.ship.retry.backoff.ms</code></td>
+<td><code>500</code></td>
+<td>How long the data node WAL shipper waits before retrying a record the leader did not take.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.connect.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Connect timeout of the IAM federation sync calls to Ontul. Read at startup.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.federation.request.timeout.ms</code></td>
+<td><code>20000</code></td>
+<td>Request timeout of each IAM federation sync call to Ontul.</td>
+</tr>
+<tr>
+<td><code>neorunbase.admin.password.change.token.ttl.ms</code></td>
+<td><code>300000</code></td>
+<td>Lifetime of the token issued to an account that must change its password first (the default <code>admin</code> login). The token can only change the password.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iam.policy.pattern.cache.size</code></td>
+<td><code>10000</code></td>
+<td>Compiled IAM policy wildcard patterns kept in memory before the cache is reset.</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.hub.vertex.warn.threshold</code></td>
+<td><code>1000000</code></td>
+<td>A graph vertex with more outgoing edges than this is logged as a hub vertex during CSR compaction. Logging only.</td>
+</tr>
+<tr>
+<td><code>neorunbase.index.flush.scheduler.shutdown.timeout.seconds</code></td>
+<td><code>5</code></td>
+<td>How long the full-text and vector index flush schedulers wait for a running flush at shutdown.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.discovery.poll.interval.ms</code></td>
+<td><code>2000</code></td>
+<td>During coordinator startup, how often to re-poll ZooKeeper for registered data nodes while waiting for at least one.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.discovery.max.retries</code></td>
+<td><code>30</code></td>
+<td>Maximum data-node discovery poll attempts at startup before proceeding without them. Total wait ≈ retries × poll interval.</td>
+</tr>
+<tr>
+<td><code>neorunbase.leader.init.poll.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>On a non-leader coordinator, how often to poll for the leader to finish initialization before completing its own startup.</td>
+</tr>
+<tr>
+<td><code>neorunbase.leader.init.max.retries</code></td>
+<td><code>15</code></td>
+<td>Maximum non-leader initialization poll attempts before giving up the wait for the leader.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-node-periodic-tasks">Data Node Periodic Tasks</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.datanode.disk.info.refresh.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>How often the data node refreshes its disk capacity/availability info in ZooKeeper so coordinators see current free-space numbers.</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.temp.table.cleanup.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>How often the data node sweeps for expired temporary tables (intermediate query results).</td>
+</tr>
+<tr>
+<td><code>neorunbase.datanode.temp.table.ttl.ms</code></td>
+<td><code>600000</code></td>
+<td>Time-to-live for temporary tables before they are eligible for cleanup (10 min).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pg-wire-protocol-server-tuning">PG Wire Protocol Server Tuning</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.pgwire.read.buffer.initial.bytes</code></td>
+<td><code>8192</code></td>
+<td>Initial per-connection read buffer, grown on demand up to the cap below.</td>
+</tr>
+<tr>
+<td><code>neorunbase.pgwire.read.buffer.max.bytes</code></td>
+<td><code>67108864</code></td>
+<td>Absolute upper bound on a single inbound pg-wire message (64 MiB). A client advertising a larger frame receives ErrorResponse + connection close.</td>
+</tr>
+<tr>
+<td><code>neorunbase.pgwire.worker.pool.size</code></td>
+<td><code>0</code></td>
+<td>pg-wire worker pool that executes queries off the selector. <code>0</code> = auto: <code>max(2, 2 × CPU cores)</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.pgwire.worker.shutdown.timeout.seconds</code></td>
+<td><code>5</code></td>
+<td>Grace period for the worker pool to drain on shutdown before forced termination.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vector-ann-fts-index-maintenance">Vector ANN &amp; FTS Index Maintenance</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.ann.flush.interval.seconds</code></td>
+<td><code>30</code></td>
+<td>Interval between background flushes of dirty in-memory ANN indexes to their encrypted sidecar files. <code>0</code> disables periodic flush (sidecars written only on shard close).</td>
+</tr>
+<tr>
+<td><code>neorunbase.fts.flush.interval.seconds</code></td>
+<td><code>30</code></td>
+<td>Same flush trade-off for the BM25 inverted-index sidecars. <code>0</code> disables periodic flush (written only on shard close + backup pre-flush hook).</td>
+</tr>
+<tr>
+<td><code>neorunbase.fts.storage.default</code></td>
+<td><code>encrypted_disk</code></td>
+<td>FTS storage backend for new <code>CREATE INDEX … USING fts</code>: <code>encrypted_disk</code> (KMS-enveloped Lucene segments on disk, PB-class scale) or <code>memory</code> (entire index in heap, flushed to one encrypted byte[] sidecar; bounded by RAM).</td>
+</tr>
+<tr>
+<td><code>neorunbase.fts.plaintext.cache.bytes</code></td>
+<td><code>268435456</code></td>
+<td>Per-FTS-index plaintext (decrypted segment) LRU cache cap when <code>storage=encrypted_disk</code> (256 MiB). Cold segments are re-decrypted on demand.</td>
+</tr>
+<tr>
+<td><code>neorunbase.fts.chunk.size.bytes</code></td>
+<td><code>1048576</code></td>
+<td>AES-GCM chunk size inside each encrypted FTS segment file (1 MiB). Larger chunks reduce GCM tag overhead but increase the per-decrypt memory window.</td>
+</tr>
+<tr>
+<td><code>neorunbase.fts.default.analyzer</code></td>
+<td><code>cjk</code></td>
+<td>Analyzer used by a full-text index that declares no <code>WITH (lang = …)</code>. Accepts any name <a href="../../features/full-text-search/#lang-values">FTS</a> registers (<code>standard</code>, <code>english</code>, <code>korean</code>, <code>japanese</code>, <code>chinese</code>, <code>cjk</code>, and the major European / Middle-Eastern / South-Asian languages). <code>cjk</code> is the default because it tokenises Latin text like a standard analyzer <em>and</em> bigrams CJK runs: under a standard analyzer Korean is cut on whitespace only, so <code>방수자재</code> is one token and a search for <code>방수</code> misses it — and misses it <strong>only once an index exists</strong>, since the unindexed path matches substrings. An unknown name here is refused at startup rather than silently ignored. Declaring the language per index still beats any global default, because it gets real morphology.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resident-ann-hnsw-memory-budget">Resident ANN (HNSW) Memory Budget</h3>
+<p>An HNSW index is deserialized <strong>whole</strong> into the data node's heap — unlike FTS, whose segments stay on encrypted disk behind the bounded plaintext cache above. Without a budget, a node hosting many shards × many vector indexes can only fail by <code>OutOfMemoryError</code>. When the estimated working set crosses the budget, the least recently used indexes are flushed to their sidecars and dropped; the next query reloads them. Eviction never loses writes: a dirty index is flushed first, and a write that races an eviction re-resolves its cache entry instead of writing into a dropped one.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.ann.cache.max.bytes</code></td>
+<td><code>0</code></td>
+<td>Absolute cap on resident HNSW indexes for this data node. <code>0</code> means "derive it from the heap fraction below".</td>
+</tr>
+<tr>
+<td><code>neorunbase.ann.cache.max.heap.fraction</code></td>
+<td><code>0.4</code></td>
+<td>Fraction of the JVM max heap used as the budget when the absolute cap is <code>0</code>. Set to <code>0</code> to disable eviction entirely (indexes stay resident forever — the pre-budget behaviour).</td>
+</tr>
+<tr>
+<td><code>neorunbase.ann.cache.graph.overhead.bytes.per.vector</code></td>
+<td><code>128</code></td>
+<td>Per-vector allowance used when estimating an index's resident size. The raw payload is <code>dimensions × 4</code> bytes; this covers the neighbour lists across levels, the label/id maps and object headers. Raise it for indexes built with a large <code>M</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.ann.cache.mutate.max.attempts</code></td>
+<td><code>16</code></td>
+<td>How many times a vector-index write re-resolves its cache entry when an eviction races it. Exhausting this means the budget cannot hold the working set at all, and the write fails loudly rather than being applied to an index that already left the cache. Raise the budget, not this number.</td>
+</tr>
+</tbody>
+</table>
+<p>Four gauges expose the outcome on the data node's metrics endpoint: <code>neorunbase.ann.cache.bytes</code> (estimated resident size), <code>neorunbase.ann.cache.entries</code>, <code>neorunbase.ann.cache.budget.bytes</code> and <code>neorunbase.ann.cache.evictions</code>.</p>
+<h3 id="index-prewarm">Index Prewarm</h3>
+<p>HNSW and Lucene indexes are opened lazily from their encrypted sidecars, so on a freshly started node the <strong>first</strong> search of each <code>(shard, index)</code> pays the decrypt + deserialize inside its own latency — a cold-start cliff that lands exactly during a rolling restart. Prewarm moves that cost off the query path: the leading coordinator walks the catalog once and asks every node hosting a shard to open the indexes it will be asked about. Warming targets <strong>every replica</strong>, not just the primary, because read failover and round-robin read placement can route a search to any of them.</p>
+<p>Best effort throughout — a node that is down, an index never built on a shard, or an ANN cache already at its memory budget simply reduces how much gets warmed.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.index.prewarm.enabled</code></td>
+<td><code>true</code></td>
+<td>Run the one-shot prewarm sweep after coordinator startup. Set <code>false</code> to keep indexes strictly lazy.</td>
+</tr>
+<tr>
+<td><code>neorunbase.index.prewarm.delay.seconds</code></td>
+<td><code>30</code></td>
+<td>Grace period after coordinator startup before the sweep runs, so data nodes have registered and reported their shards first.</td>
+</tr>
+<tr>
+<td><code>neorunbase.index.prewarm.catalog.wait.seconds</code></td>
+<td><code>120</code></td>
+<td>How long the sweep keeps waiting for the catalog to report any table before giving up. A coordinator can win leadership before its catalog has finished syncing, and a sweep at that moment sees zero tables and warms nothing — "no tables" and "not synced yet" look identical from the coordinator's side. An <strong>empty</strong> table list is therefore treated as not-ready and retried inside this window; a non-empty one is taken at face value, so a cluster whose tables genuinely carry no vector or full-text index finishes at once.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="graph-traversal">Graph Traversal</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.graph.default.max.results</code></td>
+<td><code>1000</code></td>
+<td>Default cap on the visited set when <code>GRAPH_NEIGHBORS</code> / <code>POST /admin/graph/neighbors</code> omit <code>max_results</code>. Per-call values always win.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="csr-adjacency-graph-acceleration">CSR Adjacency (Graph Acceleration)</h2>
+<p>CSR (Compressed Sparse Row) materializes a per-shard adjacency-list view of selected edge tables so that BFS expansion becomes a sequential neighbor-block read instead of a B-tree IN-list lookup. Edge rows remain primary; CSR is a derived view rebuilt by background compaction (write-back / LSM style). Disabled by default — turn on per table once the edge schema (<code>src_id BIGINT</code>, <code>dst_id BIGINT</code>, <code>rel_type TEXT</code>) is in place. See <a href="../../features/graph/">Graph Traversal &amp; Analytics</a> for the full surface.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.csr.enabled</code></td>
+<td><code>false</code></td>
+<td>Master switch. When <code>false</code> the original row-scan traversal path is unchanged.</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.enabled.tables</code></td>
+<td>(empty)</td>
+<td>Comma-separated list of qualified edge tables to materialize (e.g. <code>public.relations,public.edges</code>).</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.compaction.interval.seconds</code></td>
+<td><code>3600</code></td>
+<td>Per-shard background interval at which the CSR compactor scans for new edge rows and rebuilds affected adjacency blocks.</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.max.delta.rows.before.compaction</code></td>
+<td><code>100000</code></td>
+<td>Trigger an out-of-band compaction when delta rows since the last CSR build cross this threshold. Bounds CSR staleness under heavy ingest.</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.segment.size</code></td>
+<td><code>67108864</code></td>
+<td>CSR segment file rollover (64 MiB). Mirrors <code>neorunbase.heap.segment.size</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.csr.neighbor.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Per-node RPC timeout for one BFS-hop neighbor expansion through CSR.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distributed-search-scatter-fts-vector-hybrid">Distributed Search Scatter (FTS / Vector / Hybrid)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.search.scatter.stage.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Per-stage RPC timeout for FTS, Vector ANN, and Hybrid scatter calls. One query fans out to every owning data node in parallel; this is the wall-clock budget per node. The Hybrid path shares this value with its inner FTS + Vector executors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distributed-pagerank-bsp-pregel-lite">Distributed PageRank (BSP / Pregel-lite)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.pagerank.distributed.stage.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Per-superstep RPC timeout for <code>PAGERANK_LOCAL_STEP_REQ</code>. Caps how long any one node can take to return its sparse contribution map. Tighten on small graphs.</td>
+</tr>
+<tr>
+<td><code>neorunbase.pagerank.distributed.delta.broadcast.ratio</code></td>
+<td><code>0.001</code></td>
+<td>Delta-broadcast threshold ratio. After the first superstep the coordinator only re-sends rank entries that moved by more than <code>max(convergenceThreshold × ratio, floor)</code>. Smaller = more entries re-sent; larger = wire savings at the cost of staleness.</td>
+</tr>
+<tr>
+<td><code>neorunbase.pagerank.distributed.delta.broadcast.floor</code></td>
+<td><code>1e-12</code></td>
+<td>Absolute floor on the delta-broadcast threshold. Guards against a very small <code>convergenceThreshold</code> collapsing the derived threshold to ~zero.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coordinator-cluster-sync">Coordinator Cluster Sync</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.coordinator.sync.max.retries</code></td>
+<td><code>3</code></td>
+<td>Maximum retries when the leader broadcasts metadata or IAM snapshots to peer coordinators over the internal protocol.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.sync.retry.delay.ms</code></td>
+<td><code>1000</code></td>
+<td>Sleep between sync retry attempts. With <code>max.retries</code> this caps total time spent retrying a single peer per round.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.metadata.refresh.interval.ms</code></td>
+<td><code>30000</code></td>
+<td>How often a follower coordinator re-pulls the metadata snapshot from the leader. The leader pushes on every change, so this is the safety net for a push that never landed — without it a follower that missed one answers "table not found" for a table that exists until it restarts. <code>0</code> disables the pull and relies on pushes alone.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coordinator-query-execution">Coordinator Query Execution</h2>
+<p>Timeout floors and caps for work the coordinator drives. Each is a floor, not a
+replacement: the general RPC timeout still applies when it is the larger value.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.coordinator.gather.min.timeout.seconds</code></td>
+<td><code>30</code></td>
+<td>Floor for how long the coordinator waits while gathering shard results. The internal RPC timeout alone can be shorter than a wide fan-out legitimately takes, and giving up early reports a slow query as a failed one.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.recursive.cte.max.iterations</code></td>
+<td><code>1000</code></td>
+<td>Safety stop for <code>WITH RECURSIVE</code>. A recursive CTE whose termination condition never holds would otherwise run until the coordinator runs out of memory.</td>
+</tr>
+<tr>
+<td><code>neorunbase.coordinator.ddl.forward.min.timeout.ms</code></td>
+<td><code>300000</code></td>
+<td>Floor for the DDL-forwarding call a follower makes to the leader. <code>CREATE TABLE … AS SELECT</code> executes the whole SELECT on the leader, so this waits out a query, not an RPC.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.scan.min.timeout.ms</code></td>
+<td><code>300000</code></td>
+<td>Floor for an Iceberg scan request. Scans read remote object storage, far slower than the cluster-local calls the general RPC timeout is sized for.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cluster-bootstrap-fetch">Cluster Bootstrap Fetch</h2>
+<p>On every startup, non-leader coordinators and data nodes pull authoritative KMS / metadata / IAM snapshots from the leader and overwrite their local RocksDB before signaling ready in ZooKeeper. If retries are exhausted the process exits with code 1 so the supervisor restarts it — it never serves stale state.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.cluster.bootstrap.fetch.max.retries</code></td>
+<td><code>30</code></td>
+<td>Maximum bootstrap-fetch attempts before the process exits with code 1.</td>
+</tr>
+<tr>
+<td><code>neorunbase.cluster.bootstrap.fetch.retry.delay.ms</code></td>
+<td><code>1000</code></td>
+<td>Sleep between bootstrap-fetch retry attempts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sticky-leader-election">Sticky Leader Election</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.cluster.election.sticky.enabled</code></td>
+<td><code>true</code></td>
+<td>When enabled, the previously-elected leader's node-id is persisted to ZK; non-incumbent nodes defer joining the election queue so the incumbent reclaims leadership on restart without a leadership toggle. Disabling falls back to first-lock-wins.</td>
+</tr>
+<tr>
+<td><code>neorunbase.cluster.election.deference.window.ms</code></td>
+<td><code>3000</code></td>
+<td>How long non-incumbent nodes wait before entering the leader-selector queue at startup. Should be ≥ typical peer startup time. Increase for slow-booting nodes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distributed-query-ddl-timeouts">Distributed Query / DDL Timeouts</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.query.ann.rebuild.timeout.ms</code></td>
+<td><code>300000</code></td>
+<td>RPC timeout for <code>ANN_REBUILD_REQ</code> when <code>REBUILD INDEX</code> is issued (5 min). Full vector index rebuilds can take minutes on large shards.</td>
+</tr>
+<tr>
+<td><code>neorunbase.query.table.sync.poll.interval.ms</code></td>
+<td><code>100</code></td>
+<td>Poll interval used by <code>waitForTableSync</code> on non-leader coordinators when a freshly-created table needs to propagate from the leader's catalog.</td>
+</tr>
+<tr>
+<td><code>neorunbase.query.scatter.future.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Fallback per-shard scatter-future timeout used by inline scatter paths (full-table fetch, replica fan-out) that don't thread through <code>internal.rpc.timeout.ms</code>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.query.merge.prepare.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Distributed merge PREPARE per-shard timeout (1 min). PREPARE writes pending tombstones + staged rows to the shard WAL, which may need to flush significant state.</td>
+</tr>
+<tr>
+<td><code>neorunbase.reshard.shard.operation.timeout.ms</code></td>
+<td><code>120000</code></td>
+<td>Internal protocol RPC timeout for shard copy and shard replicate during resharding.</td>
+</tr>
+<tr>
+<td><code>neorunbase.reshard.ddl.operation.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Internal protocol RPC timeout for DDL fan-out (DROP TABLE, CREATE INDEX) during reshard.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-placement">Read Placement</h2>
+<p>Which replica of a shard serves a read. Writes are replicated <strong>synchronously</strong> — a DML waits for every replica of the shard before returning — so any live replica holds the same rows, and the same secondary-index column families, HNSW sidecars and Lucene indexes, as the primary. See <a href="../../features/replication-ha/#read-placement-failover">Replication &amp; High Availability</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.query.read.replica.selection</code></td>
+<td><code>primary</code></td>
+<td><code>primary</code> reads the shard's primary and uses the other replicas only as failover, preserving the strict read-your-writes path. <code>round_robin</code> spreads shards over their replicas so the index copies that replication already keeps resident on every replica also serve queries instead of sitting idle. Failover applies under both settings.</td>
+</tr>
+</tbody>
+</table>
+<p><code>round_robin</code> is opt-in because a replica that restarted and has not finished repair can lag behind the primary; <code>primary</code> never reads one.</p>
+<h2 id="disk-repair">Disk Repair</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.disk.repair.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the automatic disk-repair service. When enabled it detects failed/full data dirs and re-replicates affected shards onto healthy disks/nodes.</td>
+</tr>
+<tr>
+<td><code>neorunbase.disk.repair.interval.seconds</code></td>
+<td><code>300</code></td>
+<td>Period between disk-repair scan cycles (5 min).</td>
+</tr>
+<tr>
+<td><code>neorunbase.disk.repair.grace.period.seconds</code></td>
+<td><code>600</code></td>
+<td>How long a disk must remain unhealthy before it is confirmed dead and its shards are repaired elsewhere (10 min). Avoids reacting to transient blips.</td>
+</tr>
+<tr>
+<td><code>neorunbase.disk.repair.max.concurrent</code></td>
+<td><code>4</code></td>
+<td>Maximum number of shard repairs running at once. Caps the IO/network impact of recovery.</td>
+</tr>
+<tr>
+<td><code>neorunbase.disk.repair.min.available.bytes</code></td>
+<td><code>104857600</code></td>
+<td>Minimum free space for a disk to count as healthy (100 MiB); below this it is excluded from new shard placement.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shard-disk-repair-balancing-rpc">Shard / Disk Repair &amp; Balancing RPC</h2>
+<p>RPC timeouts and grace period for the per-shard copy/replicate operations that back whole-node shard repair, per-disk repair, and capacity rebalancing. The <code>enabled</code> flags, scan intervals, and other tunables live in the <a href="#disk-repair">Disk Repair</a> section above.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.shard.repair.grace.period.ms</code></td>
+<td><code>600000</code></td>
+<td>Whole-node loss: grace period a node may be unreachable before its shards are confirmed lost and repair is triggered (10 min). Too low = spurious repairs on a brief network blip; too high = slow recovery.</td>
+</tr>
+<tr>
+<td><code>neorunbase.shard.repair.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>RPC timeout for each per-shard <code>SHARD_COPY_REQ</code> / <code>SHARD_REPLICATE_REQ</code> during whole-node shard repair.</td>
+</tr>
+<tr>
+<td><code>neorunbase.disk.repair.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>RPC timeout for each per-shard copy/replicate during disk repair (the per-disk-loss repair path).</td>
+</tr>
+<tr>
+<td><code>neorunbase.shard.balancing.rpc.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>RPC timeout for each per-shard copy/replicate during shard balancing (capacity rebalance after a node-set change).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reactive-shard-repair">Reactive Shard Repair</h2>
+<p>Loop tunables for the divergence-driven reactive shard repair path. The enable flag, scan interval, and divergence fraction are set elsewhere in <code>NeorunConfig</code>; these are the inline loop knobs.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.reactive.shard.repair.scan.floor.ms</code></td>
+<td><code>5000</code></td>
+<td>Floor on the scan interval, so a tiny <code>scan.interval.seconds</code> can't turn the divergence detector into a busy-loop.</td>
+</tr>
+<tr>
+<td><code>neorunbase.reactive.shard.repair.idle.poll.ms</code></td>
+<td><code>1000</code></td>
+<td>Idle poll in the drain loop when the repair queue is empty or this node is not the leader.</td>
+</tr>
+<tr>
+<td><code>neorunbase.reactive.shard.repair.failure.backoff.ms</code></td>
+<td><code>5000</code></td>
+<td>Delay before a failed repair task is re-queued, so a transient error doesn't immediately hot-loop the same shard copy.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dr-site-replication-wal-streamer">DR / Site Replication (WAL Streamer)</h2>
+<p>A leader-only WAL streamer ships <code>REPLICATE_WAL_BATCH</code> records to one or more standby clusters over the internal protocol. The peer set and enable flag are managed from the admin UI <strong>Site Replication</strong> page (<code>SiteReplicationConfig</code>); the properties below are the streamer-loop tunables. See <a href="../../operations/operations/#cluster-lifecycle-notes">Operations</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neorunbase.site.replication.streamer.join.timeout.ms</code></td>
+<td><code>2000</code></td>
+<td>Grace given to each streamer thread to finish on <code>stop()</code> before moving on.</td>
+</tr>
+<tr>
+<td><code>neorunbase.site.replication.tick.floor.ms</code></td>
+<td><code>50</code></td>
+<td>Floor on the per-tick batch-readiness poll interval. Guards against a misconfigured <code>SiteReplicationConfig.tickMs</code> of <code>0</code> busy-looping the streamer.</td>
+</tr>
+<tr>
+<td><code>neorunbase.site.replication.failure.backoff.multiplier</code></td>
+<td><code>5</code></td>
+<td>After a failed batch ship, the streamer backs off for <code>tickMs ×</code> this multiplier before retrying, so a flapping peer doesn't hot-loop the send path.</td>
+</tr>
+<tr>
+<td><code>neorunbase.site.replication.rpc.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>RPC timeout for one <code>REPLICATE_WAL_BATCH_REQ</code> to a peer site. A WAL batch can be large and cross a WAN link, so this sits well above intra-cluster RPCs.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="jvm-options">JVM Options</h2>
+<p>JVM flags applied to every NeorunBase process live in <code>conf/jvm.conf</code>. The shipped defaults enable G1 GC and string deduplication; heap and direct memory sizing are commented out and should be set per-host. Add additional <code>-Xms</code>, <code>-Xmx</code>, <code>-XX:MaxDirectMemorySize</code>, or <code>-XX:+...</code> flags as appropriate for the role and host.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>-XX:+UseG1GC
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>-XX:+UseStringDeduplication
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>-XX:+OptimizeStringConcat
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>-XX:+UseCondCardMark
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>-Dio.netty.noPreferDirect=true
+</code></pre></div>
+<p>The start scripts also append any <code>-D</code> and <code>-X</code> flags passed on the command line, so per-instance overrides do not require editing the shared file.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

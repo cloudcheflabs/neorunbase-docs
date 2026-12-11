@@ -1,0 +1,2126 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/neorunbase-docs/1.1.0/features/postgresql-compatibility/">
+      
+      
+        <link rel="prev" href="../../installation/nginx-proxy/">
+      
+      
+        <link rel="next" href="../sql-correctness/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/neorunbase-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>PostgreSQL Compatibility - NeorunBase</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#postgresql-compatibility" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="NeorunBase" class="md-header__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NeorunBase
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PostgreSQL Compatibility
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../configuration/configuration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="NeorunBase" class="md-nav__button md-logo" aria-label="NeorunBase" data-md-component="logo">
+      
+  <img src="../../images/logo/neorunbase-without-name.png" alt="logo">
+
+    </a>
+    NeorunBase
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NeorunBase Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NGINX Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Compatibility
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#supported-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported Clients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sql-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL Support
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SQL Support">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predicates-and-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predicates and operators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aggregates-and-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggregates and windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints-and-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints and defaults
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-valued-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table-Valued Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Virtual Catalog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Virtual Catalog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jdbc-databasemetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JDBC DatabaseMetaData
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extended-query-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extended Query Protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-correctness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Correctness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replication-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication & High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication (DR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology-aware-placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Shard Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reactive-shard-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactive Shard Repair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../per-table-stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per-Table Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Transactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption at Rest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pg-wire-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pg-wire TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Serving (LakeBase)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-dml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Row-Level DML on Iceberg
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iceberg-wap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceberg Write-Audit-Publish (WAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kafka-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vector-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../full-text-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full-Text Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hybrid-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Traversal & Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geospatial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity and Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Policy Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Federation (ontul)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="postgresql-compatibility">PostgreSQL Compatibility</h1>
+<p>NeorunBase implements the PostgreSQL wire protocol (v3), allowing any PostgreSQL-compatible client to connect seamlessly without modification.</p>
+<h2 id="supported-clients">Supported Clients</h2>
+<p>You can connect to NeorunBase using any standard PostgreSQL client, including:</p>
+<ul>
+<li><code>psql</code> command-line tool</li>
+<li>JDBC drivers (PostgreSQL JDBC)</li>
+<li>pgAdmin</li>
+<li>Any application or library that supports the PostgreSQL protocol</li>
+</ul>
+<h2 id="sql-support">SQL Support</h2>
+<p>NeorunBase supports standard SQL operations with PostgreSQL conformance:</p>
+<ul>
+<li><strong>DML</strong>: <code>SELECT</code>, <code>INSERT</code> (incl. <code>INSERT … SELECT</code> and <code>ON CONFLICT</code>), <code>UPDATE</code>, <code>DELETE</code>, and <code>MERGE INTO</code> (upsert; merge-on-read on Iceberg targets)</li>
+<li><strong>DDL</strong>: <code>CREATE TABLE</code> (incl. <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code>, and <code>FOREIGN KEY (...) REFERENCES ...</code> with <code>ON DELETE</code> / <code>ON UPDATE</code> <code>CASCADE</code> / <code>SET NULL</code> / <code>RESTRICT</code> / <code>NO ACTION</code>), <code>DROP TABLE [IF EXISTS]</code>, <code>ALTER TABLE</code>, <code>CREATE INDEX</code>, <code>DROP INDEX</code>, <code>CREATE SCHEMA</code>, <code>DROP SCHEMA</code></li>
+<li><strong>Transactions</strong>: <code>BEGIN</code> (or <code>START TRANSACTION</code>), <code>COMMIT</code>, <code>ROLLBACK</code></li>
+<li><strong>Queries</strong>: <code>JOIN</code> (incl. <code>NATURAL JOIN</code> and <code>JOIN … USING</code>), <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code> (column, alias, expression or ordinal), <code>LIMIT</code> / <code>OFFSET</code>, <code>SELECT DISTINCT</code>, derived tables, <code>WITH</code> (incl. <code>WITH RECURSIVE</code>), set operators (<code>UNION</code>, <code>UNION ALL</code>, <code>INTERSECT</code>, <code>EXCEPT</code>), window functions, <code>TABLESAMPLE BERNOULLI</code>, uncorrelated subqueries, aggregation functions (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>STRING_AGG</code>, <code>ARRAY_AGG</code>, and their <code>DISTINCT</code> forms), scalar functions (<code>ABS</code>, <code>ROUND</code>, <code>LENGTH</code>, <code>UPPER</code>, <code>LOWER</code>, <code>COALESCE</code>, <code>NULLIF</code>, <code>EXTRACT</code>, <code>TO_CHAR</code>, …), <code>CASE WHEN</code>, <code>CAST</code>, and more</li>
+</ul>
+<p>An aggregate with <strong>no <code>GROUP BY</code> is defined over the whole input, so it returns exactly one row even when nothing matched</strong> — <code>COUNT</code> yields <code>0</code>, the others <code>NULL</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">-- one row: 0</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">-- one row: NULL</span>
+</code></pre></div>
+<p>This matters for drivers: a client that reads the value straight off the first row would otherwise find no row at all. With a <code>GROUP BY</code>, an empty input genuinely produces no groups and the result is empty, as PostgreSQL does.</p>
+<h3 id="predicates-and-operators">Predicates and operators</h3>
+<ul>
+<li><strong>Negated predicates</strong> keep their negation everywhere they can appear — standalone, under
+  <code>AND</code>/<code>OR</code>, in <code>SELECT</code>, <code>UPDATE</code> and <code>DELETE</code>: <code>NOT LIKE</code>, <code>NOT ILIKE</code>, <code>NOT BETWEEN</code>,
+  <code>NOT IN</code>, <code>IS NOT NULL</code>, <code>NOT (...)</code>, <code>&lt;&gt;</code>.</li>
+<li><strong>Pattern matching</strong>: <code>LIKE</code> / <code>ILIKE</code>, SQL's <code>SIMILAR TO</code> (where <code>%</code> and <code>_</code> are the
+  wildcards and the rest is regex), and the POSIX regex operators <code>~</code>, <code>~*</code>, <code>!~</code>, <code>!~*</code>.</li>
+<li><strong>Boolean tests</strong>: <code>IS TRUE</code>, <code>IS FALSE</code>, <code>IS UNKNOWN</code> and their <code>IS NOT</code> forms. These are
+  not the same as <code>= TRUE</code>: a boolean test answers <code>false</code> for NULL, where the comparison
+  answers NULL.</li>
+<li><strong>Subquery predicates</strong>: <code>EXISTS (…)</code>, <code>x IN (SELECT …)</code>, <code>x NOT IN (SELECT …)</code> and scalar
+  <code>(SELECT …)</code> used as a value. The inner query runs on the coordinator and its result is
+  substituted into the plan. <strong>Correlated</strong> subqueries — ones referring to a column of the
+  outer query — are not supported and report the column they cannot resolve.</li>
+<li><strong>Array subscripting</strong>: <code>arr[1]</code>, 1-based, with an out-of-range subscript yielding NULL.</li>
+<li><strong>String concatenation</strong> uses <code>||</code> (<code>SELECT first_name || ' ' || last_name</code>), equivalent to
+  <code>CONCAT(...)</code>.</li>
+<li><strong>A filter is never optional.</strong> If a <code>WHERE</code> or <code>HAVING</code> clause uses something the engine
+  cannot express, the statement is <strong>refused</strong>. It is not executed with the clause dropped.
+  This matters most for <code>UPDATE</code> and <code>DELETE</code>, where running without the predicate would
+  rewrite or remove every row in the table.</li>
+<li><strong>An unknown function is an error</strong>, not a value. <code>SELECT bogus_fn(c)</code> fails rather than
+  returning something that resembles data.</li>
+<li><strong>An unknown column is an error</strong>, not NULL. <code>WHERE no_such_col = 1</code> and
+  <code>SELECT no_such_col</code> both fail, rather than quietly matching nothing or returning blanks —
+  a misspelled column is a mistake, and an empty result reads exactly like an empty table.</li>
+</ul>
+<h3 id="aggregates-and-windows">Aggregates and windows</h3>
+<ul>
+<li><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>STRING_AGG(expr, separator)</code> and <code>ARRAY_AGG(expr)</code>,
+  plus <code>COUNT(DISTINCT …)</code>, <code>SUM(DISTINCT …)</code> and <code>AVG(DISTINCT …)</code>. The <code>DISTINCT</code> forms are
+  computed by merging the shards' value sets, not by adding up per-shard counts — a value that
+  appears on two shards is one value.</li>
+<li>Aggregates answer in the type the input implies: <code>SUM</code> over an <code>INT</code> column is an integer,
+  <code>MIN</code>/<code>MAX</code> keep the column's type, <code>AVG</code> is double precision, <code>COUNT</code> is <code>BIGINT</code>.</li>
+<li><code>HAVING</code> may reference an aggregate the <code>SELECT</code> list does not project
+  (<code>SELECT city … GROUP BY city HAVING count(*) &gt; 1</code>). The extra aggregate is computed and
+  then trimmed from the result.</li>
+<li>Window functions: <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> and <code>COUNT</code> with
+  <code>OVER (PARTITION BY … ORDER BY …)</code>, plus <code>ROW_NUMBER()</code>, <code>RANK()</code> and <code>DENSE_RANK()</code>.
+  With an <code>ORDER BY</code> inside the window the aggregate is running (rows up to the current one);
+  without one it spans the partition. Explicit frame clauses (<code>ROWS BETWEEN …</code>) are not
+  supported yet. Windows are evaluated on the coordinator, since a frame spans rows no single
+  shard holds.</li>
+</ul>
+<h3 id="constraints-and-defaults">Constraints and defaults</h3>
+<p>A constraint that <code>CREATE TABLE</code> accepts is one the engine upholds:</p>
+<ul>
+<li><code>PRIMARY KEY</code> and <code>FOREIGN KEY</code> (with the referential actions listed above).</li>
+<li><code>UNIQUE</code> is checked on <code>INSERT</code> and <code>UPDATE</code>, both against stored rows and within the
+  statement's own batch. It is a check rather than a lock: two concurrent inserts of the same
+  new value can each pass their check and both land. An <code>UPDATE</code> that computes a <code>UNIQUE</code>
+  column from the row itself (<code>SET email = lower(email)</code>) is refused rather than left
+  unverified.</li>
+<li><code>CHECK</code> is evaluated per row — on <code>INSERT</code> by the coordinator, on <code>UPDATE</code> by the data node,
+  which is where the row an update produces first exists. A constraint that evaluates to NULL
+  passes, as SQL defines.</li>
+<li><code>DEFAULT</code> is applied to any column the <code>INSERT</code> did not name. A column the statement did
+  name keeps what it was given, NULL included.</li>
+</ul>
+<h2 id="data-types">Data Types</h2>
+<p>NeorunBase supports a wide range of data types:</p>
+<ul>
+<li><strong>Numeric</strong>: <code>INTEGER</code> (<code>INT</code>/<code>INT4</code>), <code>BIGINT</code> (<code>INT8</code>), <code>SMALLINT</code> (<code>INT2</code>), <code>FLOAT</code> (<code>FLOAT4</code>), <code>REAL</code>, <code>DOUBLE</code> (<code>FLOAT8</code>/<code>DOUBLE PRECISION</code>), <code>NUMERIC</code>, <code>DECIMAL</code></li>
+<li><strong>Auto-increment</strong>: <code>SERIAL</code>, <code>BIGSERIAL</code></li>
+<li><strong>String</strong>: <code>VARCHAR</code>, <code>TEXT</code>, <code>CHAR</code></li>
+<li><strong>Temporal</strong>: <code>DATE</code>, <code>TIME</code>, <code>TIMESTAMP</code> (<code>TIMESTAMPTZ</code> / <code>TIMESTAMP WITH TIME ZONE</code> are accepted and mapped to <code>TIMESTAMP</code>), <code>INTERVAL</code></li>
+<li><strong>Boolean</strong>: <code>BOOLEAN</code> (<code>BOOL</code>)</li>
+<li><strong>Binary</strong>: <code>BYTEA</code></li>
+<li><strong>JSON</strong>: <code>JSON</code>, <code>JSONB</code></li>
+<li><strong>Arrays</strong>: <code>INT[]</code>, <code>BIGINT[]</code>, <code>TEXT[]</code>, <code>FLOAT[]</code></li>
+<li><strong>Geospatial</strong>: <code>POINT</code>, <code>LINESTRING</code>, <code>POLYGON</code>, <code>GEOMETRY</code> (PostGIS-style, with <code>ST_*</code> functions such as <code>ST_Point</code>, <code>ST_Distance</code>, <code>ST_Contains</code>, <code>ST_GeomFromText</code>)</li>
+<li><strong>Full-text search</strong>: <code>TSVECTOR</code>, <code>TSQUERY</code> (native PostgreSQL FTS OIDs <code>3614</code> / <code>3615</code>)</li>
+<li><strong>Vector</strong>: <code>VECTOR(dim)</code> (pgvector-compatible; see <a href="../vector-database/">Vector Database</a>)</li>
+<li><strong>Other</strong>: <code>UUID</code></li>
+</ul>
+<h2 id="table-valued-functions">Table-Valued Functions</h2>
+<p>NeorunBase ships a small set of table-valued functions (TVFs) that are usable anywhere a table reference is legal — typically inside <code>FROM</code> and JOINed against entity / metadata tables. Each one is rewritten on the Coordinator before SQL parsing so the rest of the query (JOINs, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>) plans through the standard pipeline.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GRAPH_NEIGHBORS(...)</code></td>
+<td><code>(id, depth)</code></td>
+<td>Multi-hop BFS over an edge table; cycles broken by visited set</td>
+</tr>
+<tr>
+<td><code>GRAPH_PATH_EXISTS(...)</code></td>
+<td><code>(path_exists)</code></td>
+<td>Single-row BOOLEAN — does a path exist from <code>src</code> to <code>dst</code> within <code>max_depth</code>? RIG fact-check primitive</td>
+</tr>
+<tr>
+<td><code>PAGERANK(...)</code></td>
+<td><code>(node_id, rank)</code></td>
+<td>PageRank with optional edge-weight column and centralised / BSP-distributed mode</td>
+</tr>
+<tr>
+<td><code>PERSONALIZED_PAGERANK(...)</code></td>
+<td><code>(node_id, rank)</code></td>
+<td>Personalised PageRank seeded on a query-specific entity</td>
+</tr>
+<tr>
+<td><code>HYBRID_SEARCH(...)</code></td>
+<td><code>(id, score)</code></td>
+<td>Parallel BM25 + vector ANN scatter, blended into a single top-K (min-max or RRF)</td>
+</tr>
+</tbody>
+</table>
+<p>All five take named arguments (PostgreSQL <code>name =&gt; value</code> form). See <a href="../graph/">Graph Traversal &amp; Analytics</a> and <a href="../hybrid-search/">Hybrid Search</a> for argument reference and example SQL.</p>
+<h2 id="virtual-catalog">Virtual Catalog</h2>
+<p>NeorunBase implements <code>pg_catalog</code> and <code>information_schema</code> virtual catalogs, enabling standard PostgreSQL introspection commands in <code>psql</code> — including <code>\d</code>, <code>\dt</code>, <code>\dt+</code>, <code>\di</code>, <code>\dv</code>, <code>\ds</code>, <code>\dn</code> (schemas), <code>\du</code> (roles), <code>\df</code> (functions), <code>\dp</code> (privileges), and <code>\l</code> (databases). <code>\di</code> reports each index's <strong>method</strong> (<code>index (btree)</code> / <code>index (fts)</code> / <code>index (hnsw)</code>), so an index created without a <code>USING</code> clause — a BTREE that cannot serve <code>@@</code> or a vector search — is visible as such rather than indistinguishable from the index you meant to build. The same catalog patterns also drive JDBC <code>DatabaseMetaData.getSchemas()</code> / <code>getTables()</code> / column-detail queries, so JDBC-based tools (BI/ETL clients, IDE database explorers) can discover NeorunBase tables without any custom shim.</p>
+<h3 id="jdbc-databasemetadata">JDBC <code>DatabaseMetaData</code></h3>
+<p>The catalog queries the PostgreSQL JDBC driver sends for <code>DatabaseMetaData</code> are answered with the columns the JDBC specification names, so tools that discover schemas through the driver (BI tools, SQL IDEs, query engines with a PostgreSQL connector) see NeorunBase tables without special handling:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Answered with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getSchemas()</code></td>
+<td><code>TABLE_SCHEM</code>, <code>TABLE_CATALOG</code></td>
+</tr>
+<tr>
+<td><code>getTables()</code></td>
+<td>the ten JDBC columns (<code>TABLE_CAT</code>, <code>TABLE_SCHEM</code>, <code>TABLE_NAME</code>, <code>TABLE_TYPE</code>, …); schema and table name patterns and the <code>types</code> filter are applied. Every relation is reported as <code>TABLE</code></td>
+</tr>
+<tr>
+<td><code>getColumns()</code></td>
+<td>type, size, nullability, ordinal position and auto-increment for every column, including <code>SERIAL</code>, <code>JSONB</code>, <code>VECTOR</code> and <code>TIMESTAMP</code> columns</td>
+</tr>
+<tr>
+<td><code>getPrimaryKeys()</code></td>
+<td><code>COLUMN_NAME</code>, <code>KEY_SEQ</code>, <code>PK_NAME</code> (<code>&lt;table&gt;_pkey</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>TABLE_CAT</code> is <code>neorunbase</code>, which is also what <code>current_database()</code> and <code>current_catalog</code> return. This is tested against pgjdbc <strong>42.7.4</strong>, <strong>42.7.7</strong> and <strong>42.7.14</strong>, in both simple and extended query mode — the driver changed the shape of these queries in 42.7.5 (quoted result aliases, <code>current_database()</code> for the catalog column), and releases before NeorunBase 1.1.0 did not answer the newer form.</p>
+<p><code>information_schema.tables</code>, <code>information_schema.columns</code> and <code>information_schema.schemata</code> accept a column list, a <code>WHERE</code> of <code>=</code>, <code>&lt;&gt;</code>, <code>LIKE</code>, <code>IN</code>, <code>IS NULL</code> conditions joined by <code>AND</code>, <code>ORDER BY</code>, <code>LIMIT</code> and <code>count(*)</code>.</p>
+<h2 id="extended-query-protocol">Extended Query Protocol</h2>
+<p>The pg-wire implementation supports the full extended query flow — Parse / Bind / Describe / Execute / Sync — so JDBC clients using <code>PreparedStatement</code> work the same as simple-mode <code>Statement</code>s. Bound parameters are accepted in either text or binary format; the server decodes the binary wire format per the type OID declared in Parse (covering <code>INT2</code>/<code>INT4</code>/<code>INT8</code>, <code>FLOAT4</code>/<code>FLOAT8</code>, <code>BOOL</code>, <code>TEXT</code>/<code>VARCHAR</code>/<code>BPCHAR</code>, <code>BYTEA</code>, <code>UUID</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
