@@ -328,7 +328,7 @@ registered Iceberg catalog with its connector, type, URI and default namespace.
   access key / secret key / path-style access, an optional WAP branch, and index table patterns.
 - **Edit** (pencil) — changes only what you change: secret fields are blank with *(unchanged)* and keep
   the stored value; clearing the WAP branch switches the catalog back to `main`.
-- **Delete** (bin) — refused while the catalog still contains a namespace with tables.
+- **Delete** (bin) — removes only the registration in NeorunBase; the remote catalog and its tables are not changed.
 
 Secrets are never returned: the secret key and client secret are shown as `********`. A registered
 catalog is queried as `<catalog>.<namespace>.<table>` over pg-wire. See [Catalogs](catalogs.md).
