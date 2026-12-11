@@ -1497,6 +1497,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#a-name-that-is-also-a-local-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A name that is also a local account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#group-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1567,6 +1578,17 @@
     <span class="md-ellipsis">
       
         Behind a load balancer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-in-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed in 1.1.0
       
     </span>
   </a>
@@ -1933,8 +1955,14 @@ as a local user — only where the group list came from differs.</p>
 to persist; your directory is the record. Creating an account for each person who
 ever signed in would put them all in the IAM list and in the replicated snapshot,
 and removing them from the directory would leave the copy behind.</p>
+<h3 id="a-name-that-is-also-a-local-account">A name that is also a local account</h3>
+<p>Since 1.1.0 an identity from the provider whose name equals a <strong>local account</strong> on this cluster (for example a directory user called <code>admin</code>) is <strong>refused at sign-in</strong>, on pg-wire and in the console:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SSO sign-in refused: &#39;admin&#39; is also a local account on this cluster. An identity from the identity
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>provider is not given a local account&#39;s rights. ...
+</code></pre></div>
+<p>The two are different people as far as the cluster can tell, and earlier releases let the directory identity pick up the policies attached directly to the local account. Rename one of the two, or sign in with the local account's own credentials. A session from the provider also ends when a local account of its name is created afterwards.</p>
 <h3 id="group-mapping">Group mapping</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">neorunbase.sso.group.mappings</span><span class="o">=</span><span class="s">db-admins:nb-admins,analysts:nb-readers</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">neorunbase.sso.group.mappings</span><span class="o">=</span><span class="s">db-admins:nb-admins,analysts:nb-readers</span>
 </code></pre></div>
 <p>Left empty, provider group names are used as they are — the common case where the
 directory already uses this product's group names. <strong>Once set, the mapping is
@@ -1952,12 +1980,12 @@ no restart. The properties file is still read for anything left unset, so a
 cluster configured by file keeps working untouched.</p>
 <p>Local passwords keep working while SSO is on. Enabling it cannot lock you out.</p>
 <h3 id="openid-connect">OpenID Connect</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">neorunbase.sso.oidc.enabled</span><span class="o">=</span><span class="s">true</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">neorunbase.sso.oidc.issuer</span><span class="o">=</span><span class="s">https://keycloak.example.com/realms/company</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">neorunbase.sso.oidc.client.id</span><span class="o">=</span><span class="s">neorunbase-console</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="na">neorunbase.sso.oidc.client.secret</span><span class="o">=</span><span class="s">…</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="na">neorunbase.sso.oidc.redirect.uri</span><span class="o">=</span><span class="s">https://console.example.com/admin/auth/sso/oidc/callback</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="na">neorunbase.sso.oidc.groups.claim</span><span class="o">=</span><span class="s">groups</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">neorunbase.sso.oidc.enabled</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">neorunbase.sso.oidc.issuer</span><span class="o">=</span><span class="s">https://keycloak.example.com/realms/company</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">neorunbase.sso.oidc.client.id</span><span class="o">=</span><span class="s">neorunbase-console</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="na">neorunbase.sso.oidc.client.secret</span><span class="o">=</span><span class="s">…</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="na">neorunbase.sso.oidc.redirect.uri</span><span class="o">=</span><span class="s">https://console.example.com/admin/auth/sso/oidc/callback</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="na">neorunbase.sso.oidc.groups.claim</span><span class="o">=</span><span class="s">groups</span>
 </code></pre></div>
 <p>Endpoints are read from the issuer's discovery document, so they are not
 configured individually. The ID token's signature is verified against the
@@ -1983,12 +2011,12 @@ include. Add a scope here only if your provider documents one.</p>
    URL and signing certificate are read from it — which beats transcribing three
    fields by hand, where the typos are.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">neorunbase.sso.saml.enabled</span><span class="o">=</span><span class="s">true</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">neorunbase.sso.saml.idp.entity.id</span><span class="o">=</span><span class="s">https://idp.example.com/realms/company</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">neorunbase.sso.saml.idp.sso.url</span><span class="o">=</span><span class="s">https://idp.example.com/protocol/saml</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="na">neorunbase.sso.saml.idp.certificate</span><span class="o">=</span><span class="s">MIIC…</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="na">neorunbase.sso.saml.sp.entity.id</span><span class="o">=</span><span class="s">neorunbase</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="na">neorunbase.sso.saml.sp.acs.url</span><span class="o">=</span><span class="s">https://console.example.com/admin/auth/sso/saml/acs</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">neorunbase.sso.saml.enabled</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">neorunbase.sso.saml.idp.entity.id</span><span class="o">=</span><span class="s">https://idp.example.com/realms/company</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="na">neorunbase.sso.saml.idp.sso.url</span><span class="o">=</span><span class="s">https://idp.example.com/protocol/saml</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="na">neorunbase.sso.saml.idp.certificate</span><span class="o">=</span><span class="s">MIIC…</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="na">neorunbase.sso.saml.sp.entity.id</span><span class="o">=</span><span class="s">neorunbase</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="na">neorunbase.sso.saml.sp.acs.url</span><span class="o">=</span><span class="s">https://console.example.com/admin/auth/sso/saml/acs</span>
 </code></pre></div>
 <p>Every assertion is checked four ways, and each one is a real attack if skipped:</p>
 <table>
@@ -2033,14 +2061,14 @@ lets the provider issue whatever it is configured for. Naming one breaks more
 integrations than it fixes — several providers refuse a request asking for a
 format they do not issue.</p>
 <h3 id="ldap-active-directory">LDAP / Active Directory</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">neorunbase.sso.ldap.enabled</span><span class="o">=</span><span class="s">true</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">neorunbase.sso.ldap.url</span><span class="o">=</span><span class="s">ldaps://ad.example.com:636</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="na">neorunbase.sso.ldap.bind.dn</span><span class="o">=</span><span class="s">cn=svc-neorunbase,ou=service,dc=example,dc=com</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="na">neorunbase.sso.ldap.bind.password</span><span class="o">=</span><span class="s">…</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="na">neorunbase.sso.ldap.user.base.dn</span><span class="o">=</span><span class="s">ou=people,dc=example,dc=com</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="na">neorunbase.sso.ldap.user.filter</span><span class="o">=</span><span class="s">(sAMAccountName={0})</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="na">neorunbase.sso.ldap.group.base.dn</span><span class="o">=</span><span class="s">ou=groups,dc=example,dc=com</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="na">neorunbase.sso.ldap.group.filter</span><span class="o">=</span><span class="s">(member={0})</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">neorunbase.sso.ldap.enabled</span><span class="o">=</span><span class="s">true</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">neorunbase.sso.ldap.url</span><span class="o">=</span><span class="s">ldaps://ad.example.com:636</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="na">neorunbase.sso.ldap.bind.dn</span><span class="o">=</span><span class="s">cn=svc-neorunbase,ou=service,dc=example,dc=com</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="na">neorunbase.sso.ldap.bind.password</span><span class="o">=</span><span class="s">…</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="na">neorunbase.sso.ldap.user.base.dn</span><span class="o">=</span><span class="s">ou=people,dc=example,dc=com</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="na">neorunbase.sso.ldap.user.filter</span><span class="o">=</span><span class="s">(sAMAccountName={0})</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="na">neorunbase.sso.ldap.group.base.dn</span><span class="o">=</span><span class="s">ou=groups,dc=example,dc=com</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="na">neorunbase.sso.ldap.group.filter</span><span class="o">=</span><span class="s">(member={0})</span>
 </code></pre></div>
 <p>Authentication is <strong>search then bind</strong>. A service account finds the user's entry
 — their DN is something the product cannot construct, since Active Directory puts
@@ -2072,6 +2100,13 @@ cluster issued it, which is the login-CSRF check.</p>
 <p>This is not a detail: held on one node, SSO works on a single server and fails on
 roughly half of all attempts in a cluster — and it fails looking like a problem
 at the identity provider.</p>
+<h2 id="what-changed-in-110">What changed in 1.1.0</h2>
+<ul>
+<li>The verification library was updated (ccl-sso 1.0.1). A SAML signature must cover the assertion it is presented with; a SAML assertion without an audience is refused when the SP entity ID is set; the browser SAML flow requires <code>Recipient</code> and <code>NotOnOrAfter</code> and matches <code>InResponseTo</code>; the OIDC flow matches the <code>nonce</code>. All coordinators must run the same release.</li>
+<li>An identity named like a local account is refused (see above).</li>
+<li><code>neorunbase.sso.federated.session.seconds</code> now bounds both the console session and a pg-wire session from the provider. Earlier releases did not apply it: a console session lasted as long as a local one and a pg-wire session until the client disconnected.</li>
+<li>Release verification covered these rules with unit tests and the console's settings and failed-sign-in paths. A successful sign-in against a live provider was not part of the 1.1.0 release run - try it against your provider before relying on it.</li>
+</ul>
 <h2 id="revocation">Revocation</h2>
 <p>Disabling someone at the provider stops new logins immediately. Sessions already
 issued keep working until they expire — this cluster is not told about the

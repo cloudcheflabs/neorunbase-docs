@@ -2625,6 +2625,11 @@
 <td><code>internal-protocol</code></td>
 <td>Logical KMS key id used to encrypt internal-protocol messages.</td>
 </tr>
+<tr>
+<td><code>neorunbase.kms.internal.protocol.require.encrypted</code></td>
+<td><code>true</code></td>
+<td>Refuse internal requests that were not encrypted with the cluster's internal-protocol key. The internal ports have no other authentication. Only effective when <code>kms.enabled=true</code> and <code>kms.encrypt.internal.protocol=true</code>. Set <code>false</code> only while nodes older than 1.1.0 are still in the cluster. See <a href="../../features/encryption/#internal-ports-accept-cluster-nodes-only">Encryption</a>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="admin-http-server">Admin HTTP Server</h2>
@@ -2928,13 +2933,48 @@ knobs — see <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBas
 </tr>
 <tr>
 <td><code>neorunbase.iceberg.s3.access.key</code></td>
-<td><code>admin</code></td>
-<td>S3 access key id for Iceberg object storage (credential).</td>
+<td>(empty)</td>
+<td>Fixed S3 access key id for Iceberg object storage. Empty by default since 1.1.0. With <code>s3.credentials=static</code> and an empty key, Iceberg reads and writes fail with the reason; vended credentials are not requested in their place.</td>
 </tr>
 <tr>
 <td><code>neorunbase.iceberg.s3.secret.key</code></td>
-<td><code>admin123</code></td>
-<td>S3 secret access key for Iceberg object storage (credential).</td>
+<td>(empty)</td>
+<td>Fixed S3 secret access key. Empty by default since 1.1.0.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.credentials</code></td>
+<td><code>static</code></td>
+<td>Which S3 credentials Iceberg access uses: <code>static</code> (the fixed keys above) or <code>vended</code> (short-lived credentials the REST catalog returns per table). A catalog overrides it with its <code>s3.credentials</code> option and a session with <code>SET neorunbase.iceberg.s3.credentials = 'static' \| 'vended'</code>. Priority: session &gt; catalog &gt; this key. One statement uses one mode; there is no fallback from one to the other. See <a href="../../features/catalogs/#s3-credentials-static-or-vended">Catalogs</a>.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.service.credential</code></td>
+<td>(empty)</td>
+<td>Who CDC sync, index builds and the admin console ask the catalog as, with <code>vended</code>: an Ontul token or <code>&lt;access key&gt;:&lt;secret key&gt;</code> of a service user. Pass it as the coordinator environment variable <code>NEORUNBASE_ICEBERG_S3_VENDED_SERVICE_CREDENTIAL</code>, not in the properties file. When empty those requests go out as the catalog's own principal; the startup log and the admin console say so.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.user.service.max</code></td>
+<td><code>32</code></td>
+<td>Catalog connections kept for submitting users (one per user token, holding that user's table cache and credentials). The least recently used one is closed beyond this.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.user.service.idle.seconds</code></td>
+<td><code>900</code></td>
+<td>A submitting user's catalog connection is closed after this long without a statement.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.renew.before.expiry.seconds</code></td>
+<td><code>300</code></td>
+<td><code>vended</code>: renew a table's credentials when less than this many seconds are left.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.assumed.lifetime.seconds</code></td>
+<td><code>900</code></td>
+<td><code>vended</code>: lifetime assumed for credentials the catalog returned without an expiry.</td>
+</tr>
+<tr>
+<td><code>neorunbase.iceberg.s3.vended.renew.retry.seconds</code></td>
+<td><code>10</code></td>
+<td><code>vended</code>: wait this long after a failed or fruitless renewal before asking again.</td>
 </tr>
 <tr>
 <td><code>neorunbase.iceberg.s3.region</code></td>
@@ -3298,6 +3338,11 @@ knobs — see <a href="../../features/iceberg-serving/">Iceberg Serving (LakeBas
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>neorunbase.iam.session.clock.skew.ms</code></td>
+<td><code>2000</code></td>
+<td>A console token or pg-wire session is refused when its account's password was changed after it signed in; one that is at most this much older than the change is still accepted (clock difference between coordinators, whole-second token timestamps). See <a href="../../features/iam/#sessions-end-with-their-account-and-credential">IAM</a>.</td>
+</tr>
 <tr>
 <td><code>neorunbase.iam.mode</code></td>
 <td><code>standalone</code></td>
@@ -3713,6 +3758,11 @@ unset. See <a href="../../features/sso/">Single Sign-On</a> for how the two surf
 <td><code>neorunbase.protocol.internal.default.rpc.timeout.ms</code></td>
 <td><code>30000</code></td>
 <td>Request timeout for internal RPC callers that give no timeout of their own.</td>
+</tr>
+<tr>
+<td><code>neorunbase.internal.max.frame.bytes</code></td>
+<td><code>268435456</code></td>
+<td>Largest internal-protocol frame a node accepts or sends (256 MiB). A connection that announces a larger frame - for example an HTTP client that reached the internal port - is closed and logged; the server keeps running.</td>
 </tr>
 <tr>
 <td><code>neorunbase.protocol.internal.connect.timeout.seconds</code></td>

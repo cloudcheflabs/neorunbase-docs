@@ -1398,6 +1398,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="User Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sessions-end-with-their-account-and-credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions end with their account and credential
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1825,6 +1842,40 @@ policies (read-only) to enforce them for clients connecting directly to NeorunBa
 <li>Federated identities from an external provider, which carry groups from your directory
   rather than having an account here — see <a href="../sso/">Single Sign-On</a></li>
 </ul>
+<h3 id="sessions-end-with-their-account-and-credential">Sessions end with their account and credential</h3>
+<p>Since 1.1.0 every console request and every pg-wire statement checks that the session may still go on. A session is ended, with the reason, when:</p>
+<table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>What ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The user was deleted</td>
+<td>Its console tokens and refresh tokens, and its pg-wire sessions however they signed in</td>
+</tr>
+<tr>
+<td>The password was changed or reset</td>
+<td>Console tokens, refresh tokens and pg-wire sessions that signed in with the old password, on every coordinator. The password change itself returns a new console token</td>
+</tr>
+<tr>
+<td>An access key was deleted, deactivated or expired</td>
+<td>pg-wire sessions opened with it, and temporary credentials issued from it. An expired key can no longer log in</td>
+</tr>
+<tr>
+<td>Temporary credentials were revoked or expired</td>
+<td>pg-wire sessions opened with them</td>
+</tr>
+<tr>
+<td>The Ontul token a session signed in with expired</td>
+<td>That pg-wire session - reconnect with a new token. A token without an expiry is not accepted</td>
+</tr>
+</tbody>
+</table>
+<p>On pg-wire the client sees <code>FATAL: Session ended: &lt;reason&gt;</code> and the connection is closed; the console answers <code>401</code> and returns to the sign-in page. Group and policy changes apply to open sessions from their next statement.</p>
+<p><code>neorunbase.iam.session.clock.skew.ms</code> (default <code>2000</code>) is how much older than a password change a session may be and still be accepted - the change is stamped by the leader and the session by the coordinator it signed in on.</p>
 <h2 id="groups">Groups</h2>
 <p>Users can be organized into IAM groups. Policies attached to a group apply to all members, simplifying access management for teams and applications.</p>
 <h2 id="policies">Policies</h2>

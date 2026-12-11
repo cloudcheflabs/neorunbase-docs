@@ -1906,7 +1906,7 @@
 <li>S3 endpoint, access key, secret key, region</li>
 </ul>
 <p>You can register more than one Iceberg catalog. See <a href="../catalogs/">Catalogs</a> for the full create/alter/drop surface.</p>
-<p>S3 access uses the <strong>static access key / secret key</strong> set above. Polaris's STS / vended-credentials path is intentionally not used — every read and write goes through the same long-lived credentials configured in the admin UI.</p>
+<p>S3 access uses the <strong>static access key / secret key</strong> set above by default. Since 1.1.0 a catalog or a session can instead use the short-lived credentials Polaris vends per table (<code>s3.credentials=vended</code>), requested as the user who submitted the statement - see <a href="../catalogs/#s3-credentials-static-or-vended">Catalogs</a>.</p>
 <h2 id="configuring-from-the-admin-ui">Configuring from the Admin UI</h2>
 <p>The <strong>Iceberg</strong> page of the <a href="../admin-ui/#iceberg">Admin UI</a> holds the connection the sync job writes to:
 Polaris URI, OAuth token endpoint, catalog name, realm, client credentials and scope, plus the S3
