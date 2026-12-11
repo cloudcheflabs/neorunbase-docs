@@ -106,7 +106,7 @@ ALTER CATALOG "iceberg-east" SET (
 DROP CATALOG IF EXISTS "iceberg-east";
 ```
 
-A `DROP CATALOG` is **refused if the catalog still contains any namespace with tables** — empty the catalog first. The built-in `lakebase` catalog **cannot be dropped**.
+A `DROP CATALOG` **removes only NeorunBase's registration** of the catalog. The remote catalog is not inspected or changed: its namespaces and tables stay, including other engines' tables in a shared catalog. Creating the catalog again restores access. The built-in `lakebase` catalog **cannot be dropped**.
 
 ### Inspecting Catalogs
 
@@ -131,7 +131,7 @@ Catalog management is also available through the admin REST API. All endpoints a
 | `GET /admin/api/catalogs/<name>` | Fetch one catalog (secrets masked). |
 | `POST /admin/api/catalogs` | Create a catalog. |
 | `PUT /admin/api/catalogs/<name>` | Alter (patch) a catalog's options. |
-| `DELETE /admin/api/catalogs/<name>` | Drop a catalog. Returns **HTTP 409** if it is non-empty. |
+| `DELETE /admin/api/catalogs/<name>` | Drop a catalog: removes only the registration; the remote catalog is unchanged. |
 
 Create a catalog:
 
@@ -170,7 +170,7 @@ PUT /admin/api/catalogs/iceberg-east
 
 ## Admin UI
 
-The Admin UI includes a **Catalogs** page in the sidebar. It lists every catalog and lets you create, edit, and drop them through a form. Editing changes only the fields you change — secret fields stay blank with *(unchanged)* and keep the stored value, and clearing the WAP branch switches the catalog back to `main`. As with the SQL and REST paths, a drop is **refused for a non-empty catalog**, and `lakebase` cannot be removed. See [Admin UI → Catalogs](admin-ui.md#catalogs).
+The Admin UI includes a **Catalogs** page in the sidebar. It lists every catalog and lets you create, edit, and drop them through a form. Editing changes only the fields you change — secret fields stay blank with *(unchanged)* and keep the stored value, and clearing the WAP branch switches the catalog back to `main`. As with the SQL and REST paths, a drop removes only the registration (the remote catalog is unchanged), and `lakebase` cannot be removed. See [Admin UI → Catalogs](admin-ui.md#catalogs).
 
 The Iceberg connection configured on the Admin UI's **Iceberg** page is registered automatically as a catalog named after its Polaris catalog name (the same seeding the leader performs at startup for `neorunbase.iceberg.*`), so it appears in `SHOW CATALOGS` as soon as it is saved.
 
