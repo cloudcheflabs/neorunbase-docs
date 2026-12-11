@@ -17,6 +17,22 @@ NeorunBase supports creating and managing database users with:
 - Federated identities from an external provider, which carry groups from your directory
   rather than having an account here — see [Single Sign-On](sso.md)
 
+### Sessions end with their account and credential
+
+Since 1.1.0 every console request and every pg-wire statement checks that the session may still go on. A session is ended, with the reason, when:
+
+| What happened | What ends |
+| --- | --- |
+| The user was deleted | Its console tokens and refresh tokens, and its pg-wire sessions however they signed in |
+| The password was changed or reset | Console tokens, refresh tokens and pg-wire sessions that signed in with the old password, on every coordinator. The password change itself returns a new console token |
+| An access key was deleted, deactivated or expired | pg-wire sessions opened with it, and temporary credentials issued from it. An expired key can no longer log in |
+| Temporary credentials were revoked or expired | pg-wire sessions opened with them |
+| The Ontul token a session signed in with expired | That pg-wire session - reconnect with a new token. A token without an expiry is not accepted |
+
+On pg-wire the client sees `FATAL: Session ended: <reason>` and the connection is closed; the console answers `401` and returns to the sign-in page. Group and policy changes apply to open sessions from their next statement.
+
+`neorunbase.iam.session.clock.skew.ms` (default `2000`) is how much older than a password change a session may be and still be accepted - the change is stamped by the leader and the session by the coordinator it signed in on.
+
 ## Groups
 
 Users can be organized into IAM groups. Policies attached to a group apply to all members, simplifying access management for teams and applications.

@@ -48,4 +48,22 @@ Encryption is fully transparent to clients. No changes to queries, connection se
 
 ## In-Flight Encryption
 
+### Internal ports accept cluster nodes only
+
+Coordinators and Data Nodes talk to each other on their internal ports (`neorunbase.coordinator.internal.port`, `neorunbase.datanode.internal.port`). Every request is encrypted with the cluster's `internal-protocol` KMS key, and since 1.1.0 the receiving node **refuses a request that was not** - one sent in plaintext, or encrypted with another key. Possession of that key is what identifies a cluster node; the ports have no other authentication. The rule holds from the moment the port opens: while a node is still fetching its keys, only the key exchange gets through, and the keystore it carries is wrapped with the master key.
+
+A refused request is answered with an error, never reaches a handler, and is logged (at most one line a second):
+
+```text
+Refused 3 unencrypted internal request(s), last from /10.0.0.9:51234: internal request DROP_TABLE refused: ...
+```
+
+Things to know:
+
+- **Upgrading from a release before 1.1.0.** Older nodes send some requests in plaintext and are refused by 1.1.0 nodes. Replace all nodes in one step, or set `neorunbase.kms.internal.protocol.require.encrypted=false` on every node until the last one runs 1.1.0, then set it back to `true`. A node started with the rule off logs a warning.
+- **Cross-site replication is not covered.** The peer site has its own KMS, so WAL batches between sites travel in plaintext and are not authenticated; a node without site replication configured refuses them. Protect that link on the network - see [Site Replication](site-replication.md#network-requirements).
+- The internal ports should still be reachable from cluster nodes only. The rule stops requests from outside the cluster from being processed; it does not hide the ports, and a captured encrypted request is not protected against being sent again.
+
+### Client connections
+
 The mechanisms above all cover data **at rest** and the always-on internal protocol between Coordinators and Data Nodes. For client → Coordinator (PostgreSQL wire) traffic, NeorunBase exposes a separate, opt-in TLS surface that is enabled by uploading a certificate through the Admin UI and propagated cluster-wide without a restart. See [pg-wire TLS](pg-wire-tls.md) for the full feature.
