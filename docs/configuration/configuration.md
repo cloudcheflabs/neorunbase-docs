@@ -99,6 +99,7 @@ Losing the master key makes all encrypted on-disk state and KMS-wrapped DEKs unr
 | `neorunbase.kms.pbkdf2.iterations` | `200000` | PBKDF2 iteration count for deriving the master key from the passphrase. Must stay consistent so the same passphrase derives the same key. |
 | `neorunbase.kms.encrypt.internal.protocol` | `true` | Encrypt the coordinator-to-data-node internal NIO payloads with a KMS key. Only effective when `kms.enabled=true`. |
 | `neorunbase.kms.internal.protocol.key.id` | `internal-protocol` | Logical KMS key id used to encrypt internal-protocol messages. |
+| `neorunbase.kms.internal.protocol.require.encrypted` | `true` | Refuse internal requests that were not encrypted with the cluster's internal-protocol key. The internal ports have no other authentication. Only effective when `kms.enabled=true` and `kms.encrypt.internal.protocol=true`. Set `false` only while nodes older than 1.1.0 are still in the cluster. See [Encryption](../features/encryption.md#internal-ports-accept-cluster-nodes-only). |
 
 ## Admin HTTP Server
 
@@ -183,8 +184,15 @@ knobs — see [Iceberg Serving (LakeBase)](../features/iceberg-serving.md).
 | `neorunbase.iceberg.catalog.rest.extra.properties` | (empty) | *(legacy, ignored under polaris)* Free-form extra REST-catalog properties (comma-separated `key=val`). |
 | `neorunbase.iceberg.catalog.rest.warehouse` | `s3://warehouse` | Iceberg warehouse identifier. For a Polaris catalog this is the catalog name (e.g. `quickstart_catalog`); for an S3-path warehouse it is an `s3://` URI. |
 | `neorunbase.iceberg.s3.endpoint` | `http://localhost:9000` | S3 (or S3-compatible) endpoint used by Iceberg FileIO for Parquet/manifests. |
-| `neorunbase.iceberg.s3.access.key` | `admin` | S3 access key id for Iceberg object storage (credential). |
-| `neorunbase.iceberg.s3.secret.key` | `admin123` | S3 secret access key for Iceberg object storage (credential). |
+| `neorunbase.iceberg.s3.access.key` | (empty) | Fixed S3 access key id for Iceberg object storage. Empty by default since 1.1.0. With `s3.credentials=static` and an empty key, Iceberg reads and writes fail with the reason; vended credentials are not requested in their place. |
+| `neorunbase.iceberg.s3.secret.key` | (empty) | Fixed S3 secret access key. Empty by default since 1.1.0. |
+| `neorunbase.iceberg.s3.credentials` | `static` | Which S3 credentials Iceberg access uses: `static` (the fixed keys above) or `vended` (short-lived credentials the REST catalog returns per table). A catalog overrides it with its `s3.credentials` option and a session with `SET neorunbase.iceberg.s3.credentials = 'static' \| 'vended'`. Priority: session > catalog > this key. One statement uses one mode; there is no fallback from one to the other. See [Catalogs](../features/catalogs.md#s3-credentials-static-or-vended). |
+| `neorunbase.iceberg.s3.vended.service.credential` | (empty) | Who CDC sync, index builds and the admin console ask the catalog as, with `vended`: an Ontul token or `<access key>:<secret key>` of a service user. Pass it as the coordinator environment variable `NEORUNBASE_ICEBERG_S3_VENDED_SERVICE_CREDENTIAL`, not in the properties file. When empty those requests go out as the catalog's own principal; the startup log and the admin console say so. |
+| `neorunbase.iceberg.s3.vended.user.service.max` | `32` | Catalog connections kept for submitting users (one per user token, holding that user's table cache and credentials). The least recently used one is closed beyond this. |
+| `neorunbase.iceberg.s3.vended.user.service.idle.seconds` | `900` | A submitting user's catalog connection is closed after this long without a statement. |
+| `neorunbase.iceberg.s3.vended.renew.before.expiry.seconds` | `300` | `vended`: renew a table's credentials when less than this many seconds are left. |
+| `neorunbase.iceberg.s3.vended.assumed.lifetime.seconds` | `900` | `vended`: lifetime assumed for credentials the catalog returned without an expiry. |
+| `neorunbase.iceberg.s3.vended.renew.retry.seconds` | `10` | `vended`: wait this long after a failed or fruitless renewal before asking again. |
 | `neorunbase.iceberg.s3.region` | `us-east-1` | AWS region string sent with S3 requests. Any value the gateway accepts works for S3-compatible stores. |
 | `neorunbase.iceberg.s3.path.style.access` | `true` | Use path-style S3 addressing. Required for MinIO/ShannonStore and most S3-compatible gateways. |
 | `neorunbase.iceberg.s3.sse.type` | `none` | Server-side encryption for Parquet files written by the Iceberg sink: `none`, `s3` (SSE-S3, AES-256), or `kms` (SSE-KMS). |
@@ -418,6 +426,7 @@ unset. See [Single Sign-On](../features/sso.md) for how the two surfaces differ.
 | `neorunbase.nio.selector.timeout.ms` | `1000` | `Selector.select()` poll timeout in the internal NIO event loops. Lower = snappier wakeups, slightly more CPU spin. |
 | `neorunbase.internal.rpc.timeout.ms` | `120000` | Internal RPC request timeout (2 min). Iceberg scan / DDL-forwarding paths floor this at `300000` (5 min) regardless of this value. |
 | `neorunbase.protocol.internal.default.rpc.timeout.ms` | `30000` | Request timeout for internal RPC callers that give no timeout of their own. |
+| `neorunbase.internal.max.frame.bytes` | `268435456` | Largest internal-protocol frame a node accepts or sends (256 MiB). A connection that announces a larger frame - for example an HTTP client that reached the internal port - is closed and logged; the server keeps running. |
 | `neorunbase.protocol.internal.connect.timeout.seconds` | `10` | Connect timeout of the node-to-node client. Before 1.1.0 this was honoured only as a `-D` system property; a value in `neorunbase.properties` now applies. |
 | `neorunbase.protocol.internal.write.timeout.seconds` | `10` | Per-write timeout of the node-to-node client. Same note as the connect timeout. |
 | `neorunbase.query.shard.copy.rpc.timeout.ms` | `60000` | Timeout of the `SHARD_COPY` request sent to the source data node when a statement moves a shard. |

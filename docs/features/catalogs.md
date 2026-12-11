@@ -59,7 +59,8 @@ Option keys may be **bare or quoted** (Trino-style), and values may use single o
 | `client-id` / `client-secret` | OAuth2 client credentials. |
 | `extra-properties` | Free-form extra REST-catalog properties (comma-separated `key=value`), e.g. `prefix`, `header.Polaris-Realm`, `scope`. |
 | `s3.endpoint` | S3 (or S3-compatible) endpoint for the catalog's data files. |
-| `s3.access-key` / `s3.secret-key` | Static S3 credentials. |
+| `s3.access-key` / `s3.secret-key` | Fixed S3 credentials, used with `s3.credentials=static`. |
+| `s3.credentials` | `static` or `vended`. Empty = the server default (`neorunbase.iceberg.s3.credentials`). See [below](#s3-credentials-static-or-vended). |
 | `s3.region` | S3 region string. |
 | `s3.path-style-access` | `true` for MinIO/ShannonStore and most S3-compatible gateways. |
 | `default-namespace` | Namespace used when one is not given. |
@@ -67,6 +68,27 @@ Option keys may be **bare or quoted** (Trino-style), and values may use single o
 | `wap.branch` | Default Write-Audit-Publish branch for this catalog's Iceberg writes. See [Iceberg WAP](iceberg-wap.md). |
 | `oauth2.token-refresh-enabled` | Whether this catalog's session renews its OAuth2 token (default `true`). |
 | `oauth2.token-exchange-enabled` | Whether renewal uses an RFC 8693 token exchange (default `true`) or falls back to `client_credentials`. |
+
+### S3 credentials: static or vended
+
+A catalog reaches its data files in one of two ways:
+
+- **`static`** - the fixed `s3.access-key` / `s3.secret-key`. If they are empty, the statement fails with the reason.
+- **`vended`** - short-lived credentials the REST catalog (Polaris) returns for each table. They are scoped to that table and renewed before they expire.
+
+The catalog's `s3.credentials` option is its default; a session can choose for itself, and one statement always uses exactly one mode - NeorunBase never falls back from one to the other:
+
+```sql
+SET neorunbase.iceberg.s3.credentials = 'vended';   -- or 'static'
+SHOW neorunbase.iceberg.s3.credentials;
+RESET neorunbase.iceberg.s3.credentials;            -- back to the catalog's default
+```
+
+With `vended`, the catalog is asked **as the user who submitted the statement**: NeorunBase passes the Ontul token the user logged in with over pg-wire, so the catalog's own authorization decides what that user may read or write. A read-only user gets read-only credentials.
+
+- A session that logged in with a password or an access key has no such token. Its `vended` statements fail and say so; they are not run as the catalog's principal or with the fixed keys.
+- CDC sync, index builds and the admin console are not a user's statement. They ask as the service user in `neorunbase.iceberg.s3.vended.service.credential` (set as the coordinator environment variable `NEORUNBASE_ICEBERG_S3_VENDED_SERVICE_CREDENTIAL`). If it is not set they ask as the catalog's own principal, and the Catalogs and Iceberg pages of the admin console show *"Service credential not set - sync/index vended credentials are requested as the catalog's Polaris principal."*
+- A write that the catalog or the object store refuses fails with their reason, for example `Forbidden: user 'bob' is not allowed to data:Select ...` or `Access Denied (Service: S3, Status Code: 403)`.
 
 ### `ALTER CATALOG`
 

@@ -249,6 +249,9 @@ The streamer dials peers on their **data-node internal port** (default `7100`). 
 primary-coords/* → standby-datanodes/* on 7100/tcp
 ```
 
+!!! warning "Restrict this port to the peer site"
+    Since 1.1.0 a node refuses internal requests that were not encrypted with its cluster's key, but WAL batches from the peer site are the exception: the two sites have different keys, so a data node with site replication configured applies a batch from anything that can reach this port. Allow the port only from the peer site's coordinator addresses and run the link over TLS or a private connection.
+
 If you also want the standby to stream back to the primary (active-active is not supported in v1 — there is no conflict-resolution layer — but operators sometimes pre-open the reverse direction so promotion is a config-only operation), open the symmetric path too.
 
 Latency: the streamer's `tickMs` (default 200 ms) is the **idle** wake interval, not the per-RPC latency. A batch leaves immediately as records enqueue. End-to-end replication lag is dominated by the network RTT between sites + the receiver's RocksDB write latency. The wire ships records as a single batch, so a coast-to-coast RTT of ~70ms produces ~70ms lag for the first record and amortises down for the rest of a batch.

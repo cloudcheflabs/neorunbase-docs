@@ -16,7 +16,7 @@ NeorunBase currently supports **Apache Polaris** as the Iceberg REST catalog. A 
 
 You can register more than one Iceberg catalog. See [Catalogs](catalogs.md) for the full create/alter/drop surface.
 
-S3 access uses the **static access key / secret key** set above. Polaris's STS / vended-credentials path is intentionally not used — every read and write goes through the same long-lived credentials configured in the admin UI.
+S3 access uses the **static access key / secret key** set above by default. Since 1.1.0 a catalog or a session can instead use the short-lived credentials Polaris vends per table (`s3.credentials=vended`), requested as the user who submitted the statement - see [Catalogs](catalogs.md#s3-credentials-static-or-vended).
 
 ## Configuring from the Admin UI
 
