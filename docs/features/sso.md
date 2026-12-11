@@ -47,6 +47,17 @@ to persist; your directory is the record. Creating an account for each person wh
 ever signed in would put them all in the IAM list and in the replicated snapshot,
 and removing them from the directory would leave the copy behind.
 
+### A name that is also a local account
+
+Since 1.1.0 an identity from the provider whose name equals a **local account** on this cluster (for example a directory user called `admin`) is **refused at sign-in**, on pg-wire and in the console:
+
+```text
+SSO sign-in refused: 'admin' is also a local account on this cluster. An identity from the identity
+provider is not given a local account's rights. ...
+```
+
+The two are different people as far as the cluster can tell, and earlier releases let the directory identity pick up the policies attached directly to the local account. Rename one of the two, or sign in with the local account's own credentials. A session from the provider also ends when a local account of its name is created afterwards.
+
 ### Group mapping
 
 ```properties

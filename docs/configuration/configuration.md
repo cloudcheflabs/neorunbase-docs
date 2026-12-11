@@ -309,6 +309,7 @@ By default NeorunBase IAM is self-authoritative. It can instead **federate** wit
 
 | Property | Default | Description |
 | --- | --- | --- |
+| `neorunbase.iam.session.clock.skew.ms` | `2000` | A console token or pg-wire session is refused when its account's password was changed after it signed in; one that is at most this much older than the change is still accepted (clock difference between coordinators, whole-second token timestamps). See [IAM](../features/iam.md#sessions-end-with-their-account-and-credential). |
 | `neorunbase.iam.mode` | `standalone` | `standalone` — NeorunBase IAM is self-authoritative (users/groups/policies created and edited here). `federated` — ontul IAM is the authority; NeorunBase pulls the IAM graph from ontul and the local IAM becomes read-only (admin writes are rejected; the federation sync is the only writer). |
 | `neorunbase.iam.federation.ontul.url` | (empty) | ontul admin base URL the federation sync pulls from, e.g. `http://ontul-master:8080`. |
 | `neorunbase.iam.federation.ontul.token` | (empty) | ontul credential used for the pull — a long-lived ontul user token (`Authorization: Token`) or an ontul JWT (`Authorization: Bearer`, auto-detected). The principal should be an ontul "IAM reader" service role. Credential. |
