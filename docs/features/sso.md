@@ -205,6 +205,13 @@ This is not a detail: held on one node, SSO works on a single server and fails o
 roughly half of all attempts in a cluster — and it fails looking like a problem
 at the identity provider.
 
+## What changed in 1.1.0
+
+- The verification library was updated (ccl-sso 1.0.1). A SAML signature must cover the assertion it is presented with; a SAML assertion without an audience is refused when the SP entity ID is set; the browser SAML flow requires `Recipient` and `NotOnOrAfter` and matches `InResponseTo`; the OIDC flow matches the `nonce`. All coordinators must run the same release.
+- An identity named like a local account is refused (see above).
+- `neorunbase.sso.federated.session.seconds` now bounds both the console session and a pg-wire session from the provider. Earlier releases did not apply it: a console session lasted as long as a local one and a pg-wire session until the client disconnected.
+- Release verification covered these rules with unit tests and the console's settings and failed-sign-in paths. A successful sign-in against a live provider was not part of the 1.1.0 release run - try it against your provider before relying on it.
+
 ## Revocation
 
 Disabling someone at the provider stops new logins immediately. Sessions already
