@@ -106,6 +106,8 @@ Losing the master key makes all encrypted on-disk state and KMS-wrapped DEKs unr
 | --- | --- | --- |
 | `neorunbase.admin.http.port` | `8080` | TCP port for the admin HTTP server (management REST API + static admin UI). Non-leaders proxy leader-only calls to the leader over this port. |
 | `neorunbase.admin.ui.static.path` | `./admin-ui` | Filesystem path to the built React admin-ui assets served as static files. |
+| `neorunbase.admin.list.page.default.limit` | `50` | Admin API list endpoints (tables, shard distribution by table, IAM users / groups / policies, STS sessions, KMS keys, Iceberg tables, backup history, backup snapshots): page size when a request asks for a page (`offset` or `q`) without `limit`. A request with none of `offset`, `limit`, `q` still gets the whole list in the pre-1.1.0 shape. |
+| `neorunbase.admin.list.page.max.limit` | `500` | Largest page size those endpoints serve; a larger `limit` is brought down to this value. The response's `limit` field carries the value actually used. |
 | `neorunbase.admin.worker.threads` | `256` | Thread pool executing admin HTTP requests. Code default is `4` if unset. |
 | `neorunbase.admin.jwt.expiry.ms` | `86400000` | Lifetime of an issued admin UI JWT (24h). Tokens are signed with SHA-256 of the master key, so rotating it invalidates outstanding tokens. |
 | `neorunbase.admin.http.max.content.length` | `10485760` | Maximum accepted admin HTTP request body size (10 MiB). |
@@ -415,6 +417,24 @@ unset. See [Single Sign-On](../features/sso.md) for how the two surfaces differ.
 | `neorunbase.nio.read.buffer.size` | `65536` | Per-connection read buffer allocated by the internal NIO servers (64 KiB). Larger buffers reduce read syscalls at the cost of memory per channel. |
 | `neorunbase.nio.selector.timeout.ms` | `1000` | `Selector.select()` poll timeout in the internal NIO event loops. Lower = snappier wakeups, slightly more CPU spin. |
 | `neorunbase.internal.rpc.timeout.ms` | `120000` | Internal RPC request timeout (2 min). Iceberg scan / DDL-forwarding paths floor this at `300000` (5 min) regardless of this value. |
+| `neorunbase.protocol.internal.default.rpc.timeout.ms` | `30000` | Request timeout for internal RPC callers that give no timeout of their own. |
+| `neorunbase.protocol.internal.connect.timeout.seconds` | `10` | Connect timeout of the node-to-node client. Before 1.1.0 this was honoured only as a `-D` system property; a value in `neorunbase.properties` now applies. |
+| `neorunbase.protocol.internal.write.timeout.seconds` | `10` | Per-write timeout of the node-to-node client. Same note as the connect timeout. |
+| `neorunbase.query.shard.copy.rpc.timeout.ms` | `60000` | Timeout of the `SHARD_COPY` request sent to the source data node when a statement moves a shard. |
+| `neorunbase.query.create.index.rpc.timeout.ms` | `60000` | Timeout of `CREATE INDEX` on each data node. The node builds the index over its existing rows before it answers, so a large table needs a larger value. |
+| `neorunbase.admin.datanode.status.rpc.timeout.ms` | `5000` | Timeout of the status probes the admin API sends to every data node (ANN index status, Kafka consumer status and control, shard info). |
+| `neorunbase.admin.datanode.control.rpc.timeout.ms` | `10000` | Timeout of the ANN index control operations the admin API sends to each data node. |
+| `neorunbase.changelog.read.rpc.timeout.ms` | `60000` | Timeout for reading a shard change log from a data node (Iceberg incremental sync). |
+| `neorunbase.changelog.clear.rpc.timeout.ms` | `30000` | Timeout for clearing a shard change log after a sync committed. |
+| `neorunbase.datanode.leader.rpc.timeout.ms` | `10000` | Timeout of the requests a data node sends to the leader coordinator (forwarded DDL, shipped WAL records). |
+| `neorunbase.datanode.wal.ship.no.leader.backoff.ms` | `1000` | How long the data node WAL shipper waits before looking again when no leader coordinator is visible. |
+| `neorunbase.datanode.wal.ship.retry.backoff.ms` | `500` | How long the data node WAL shipper waits before retrying a record the leader did not take. |
+| `neorunbase.iam.federation.connect.timeout.ms` | `10000` | Connect timeout of the IAM federation sync calls to Ontul. Read at startup. |
+| `neorunbase.iam.federation.request.timeout.ms` | `20000` | Request timeout of each IAM federation sync call to Ontul. |
+| `neorunbase.admin.password.change.token.ttl.ms` | `300000` | Lifetime of the token issued to an account that must change its password first (the default `admin` login). The token can only change the password. |
+| `neorunbase.iam.policy.pattern.cache.size` | `10000` | Compiled IAM policy wildcard patterns kept in memory before the cache is reset. |
+| `neorunbase.csr.hub.vertex.warn.threshold` | `1000000` | A graph vertex with more outgoing edges than this is logged as a hub vertex during CSR compaction. Logging only. |
+| `neorunbase.index.flush.scheduler.shutdown.timeout.seconds` | `5` | How long the full-text and vector index flush schedulers wait for a running flush at shutdown. |
 | `neorunbase.datanode.discovery.poll.interval.ms` | `2000` | During coordinator startup, how often to re-poll ZooKeeper for registered data nodes while waiting for at least one. |
 | `neorunbase.datanode.discovery.max.retries` | `30` | Maximum data-node discovery poll attempts at startup before proceeding without them. Total wait ≈ retries × poll interval. |
 | `neorunbase.leader.init.poll.interval.ms` | `1000` | On a non-leader coordinator, how often to poll for the leader to finish initialization before completing its own startup. |
