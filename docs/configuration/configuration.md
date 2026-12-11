@@ -503,6 +503,13 @@ Best effort throughout — a node that is down, an index never built on a shard,
 | `neorunbase.index.prewarm.delay.seconds` | `30` | Grace period after coordinator startup before the sweep runs, so data nodes have registered and reported their shards first. |
 | `neorunbase.index.prewarm.catalog.wait.seconds` | `120` | How long the sweep keeps waiting for the catalog to report any table before giving up. A coordinator can win leadership before its catalog has finished syncing, and a sweep at that moment sees zero tables and warms nothing — "no tables" and "not synced yet" look identical from the coordinator's side. An **empty** table list is therefore treated as not-ready and retried inside this window; a non-empty one is taken at face value, so a cluster whose tables genuinely carry no vector or full-text index finishes at once. |
 
+## License
+
+| Property | Default | Description |
+| --- | --- | --- |
+| `neorunbase.license.key` | (empty) | A license key the leader verifies and installs at startup; it is stored in the cluster metadata and stays after this setting is removed. An invalid key is logged and ignored. See [License](../features/license.md). |
+| `neorunbase.license.check.interval.ms` | `3600000` | How often the leader records the latest time the cluster has seen (so the evaluation cannot be extended by moving the clock back), takes a key from `neorunbase.license.key`, and logs the license state. |
+
 ## Graph Traversal
 
 | Property | Default | Description |
