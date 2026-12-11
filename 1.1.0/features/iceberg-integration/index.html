@@ -1949,8 +1949,9 @@ endpoint and static keys. Saving it:</p>
 <p>The <strong>Sync Job</strong> tab starts and stops the sync on every coordinator at once (each coordinator syncs the
 tables assigned to it), and stores the table filters and auto-start flag cluster-wide. <strong>Sync Activity</strong>
 merges the per-coordinator status of every table. <strong>Sync All Dirty</strong> asks every coordinator to sync the
-tables written since their last sync — a table is marked dirty on the coordinator that executed the
-write — and reports how many tables were synced. A table that already existed before Iceberg was enabled
+tables that have writes not yet in Iceberg, and reports how many tables got a commit. Pending writes are
+found from the changelog past the high-water mark stored in the Iceberg snapshot, so writes made before a
+coordinator restart are still synced after it. A table that already existed before Iceberg was enabled
 is picked up on its next write, or immediately with
 <code>POST /admin/api/iceberg/sync/trigger {"table": "&lt;schema&gt;.&lt;table&gt;"}</code>.</p>
 <h2 id="staying-signed-in">Staying Signed In</h2>

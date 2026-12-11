@@ -2066,7 +2066,7 @@
 <h3 id="drop-catalog"><code>DROP CATALOG</code></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">DROP</span><span class="w"> </span><span class="k">CATALOG</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">&quot;iceberg-east&quot;</span><span class="p">;</span>
 </code></pre></div>
-<p>A <code>DROP CATALOG</code> is <strong>refused if the catalog still contains any namespace with tables</strong> — empty the catalog first. The built-in <code>lakebase</code> catalog <strong>cannot be dropped</strong>.</p>
+<p>A <code>DROP CATALOG</code> <strong>removes only NeorunBase's registration</strong> of the catalog. The remote catalog is not inspected or changed: its namespaces and tables stay, including other engines' tables in a shared catalog. Creating the catalog again restores access. The built-in <code>lakebase</code> catalog <strong>cannot be dropped</strong>.</p>
 <h3 id="inspecting-catalogs">Inspecting Catalogs</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">CATALOGS</span><span class="p">;</span><span class="w">                              </span><span class="c1">-- lakebase + every registered catalog</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">SHOW</span><span class="w"> </span><span class="n">SCHEMAS</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="ss">&quot;iceberg-east&quot;</span><span class="p">;</span>
@@ -2103,7 +2103,7 @@
 </tr>
 <tr>
 <td><code>DELETE /admin/api/catalogs/&lt;name&gt;</code></td>
-<td>Drop a catalog. Returns <strong>HTTP 409</strong> if it is non-empty.</td>
+<td>Drop a catalog: removes only the registration; the remote catalog is unchanged.</td>
 </tr>
 </tbody>
 </table>
@@ -2137,7 +2137,7 @@
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="admin-ui">Admin UI</h2>
-<p>The Admin UI includes a <strong>Catalogs</strong> page in the sidebar. It lists every catalog and lets you create, edit, and drop them through a form. Editing changes only the fields you change — secret fields stay blank with <em>(unchanged)</em> and keep the stored value, and clearing the WAP branch switches the catalog back to <code>main</code>. As with the SQL and REST paths, a drop is <strong>refused for a non-empty catalog</strong>, and <code>lakebase</code> cannot be removed. See <a href="../admin-ui/#catalogs">Admin UI → Catalogs</a>.</p>
+<p>The Admin UI includes a <strong>Catalogs</strong> page in the sidebar. It lists every catalog and lets you create, edit, and drop them through a form. Editing changes only the fields you change — secret fields stay blank with <em>(unchanged)</em> and keep the stored value, and clearing the WAP branch switches the catalog back to <code>main</code>. As with the SQL and REST paths, a drop removes only the registration (the remote catalog is unchanged), and <code>lakebase</code> cannot be removed. See <a href="../admin-ui/#catalogs">Admin UI → Catalogs</a>.</p>
 <p>The Iceberg connection configured on the Admin UI's <strong>Iceberg</strong> page is registered automatically as a catalog named after its Polaris catalog name (the same seeding the leader performs at startup for <code>neorunbase.iceberg.*</code>), so it appears in <code>SHOW CATALOGS</code> as soon as it is saved.</p>
 <h2 id="authorization">Authorization</h2>
 <p>Catalog DDL is gated by IAM. <code>CREATE CATALOG</code>, <code>DROP CATALOG</code>, and <code>ALTER CATALOG</code> are authorized as the actions <code>pg:CreateCatalog</code>, <code>pg:DropCatalog</code>, and <code>pg:AlterCatalog</code> on the resource <code>db:catalog:&lt;name&gt;</code>. See the <a href="../iam-policy/#catalog-level-resources">IAM Policy Reference</a> for examples.</p>

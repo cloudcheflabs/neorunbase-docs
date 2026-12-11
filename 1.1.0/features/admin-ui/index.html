@@ -2426,7 +2426,7 @@ registered Iceberg catalog with its connector, type, URI and default namespace.<
   access key / secret key / path-style access, an optional WAP branch, and index table patterns.</li>
 <li><strong>Edit</strong> (pencil) — changes only what you change: secret fields are blank with <em>(unchanged)</em> and keep
   the stored value; clearing the WAP branch switches the catalog back to <code>main</code>.</li>
-<li><strong>Delete</strong> (bin) — refused while the catalog still contains a namespace with tables.</li>
+<li><strong>Delete</strong> (bin) — removes only the registration in NeorunBase; the remote catalog and its tables are not changed.</li>
 </ul>
 <p>Secrets are never returned: the secret key and client secret are shown as <code>********</code>. A registered
 catalog is queried as <code>&lt;catalog&gt;.&lt;namespace&gt;.&lt;table&gt;</code> over pg-wire. See <a href="../catalogs/">Catalogs</a>.</p>
@@ -2447,7 +2447,7 @@ writes to. The header shows <strong>ENABLED</strong> / <strong>DISABLED</strong>
   assigned to it); table filters (<code>schema.table</code>, <code>*</code> wildcards; empty = all tables) added as chips and
   saved with <strong>Save Filters</strong>; auto-start on restart. <strong>Sync Activity</strong> lists synced tables across all
   coordinators with status, last update and error; <strong>Sync All Dirty</strong> makes every coordinator sync the
-  tables written since their last sync and reports how many it synced; <strong>Sync Now</strong> syncs one table.</li>
+  tables with writes not yet in Iceberg (also after a restart) and reports how many got a commit; <strong>Sync Now</strong> syncs one table.</li>
 <li><strong>Query Guide</strong> — example SQL for reading Iceberg tables, joining them with LakeBase tables, and
   <code>MERGE</code> in both directions.</li>
 </ul>
