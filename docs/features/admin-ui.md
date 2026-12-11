@@ -351,7 +351,7 @@ writes to. The header shows **ENABLED** / **DISABLED**.
   assigned to it); table filters (`schema.table`, `*` wildcards; empty = all tables) added as chips and
   saved with **Save Filters**; auto-start on restart. **Sync Activity** lists synced tables across all
   coordinators with status, last update and error; **Sync All Dirty** makes every coordinator sync the
-  tables written since their last sync and reports how many it synced; **Sync Now** syncs one table.
+  tables with writes not yet in Iceberg (also after a restart) and reports how many got a commit; **Sync Now** syncs one table.
 - **Query Guide** — example SQL for reading Iceberg tables, joining them with LakeBase tables, and
   `MERGE` in both directions.
 
