@@ -70,6 +70,7 @@ nav:
       - "License": features/license.md
       - "Admin Password Recovery": features/admin-password-recovery.md
       - "Admin UI": features/admin-ui.md
+      - "OpenTelemetry Export": features/telemetry-export.md
       - "NIC Silent-Fail Safety": features/nic-fail-safety.md
   - "Configuration":
       - "Configuration Reference": configuration/configuration.md
